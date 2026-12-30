@@ -1,1095 +1,33 @@
-<!doctype html>
-<html lang="zh-TW" data-theme="paper" data-mode="auto" data-style="80">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oh2lg6xIruGFbO76BQ/YQeuyR2xmGLAHwSIY0a8mk2E='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Answer me with HTML 0.6.5">
-<title>數 B｜先找能拿回的分數</title>
-<style>
-html[data-theme="paper"], html[data-theme="paper"][data-mode="light"] {
-  color-scheme: light;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --radius: 0px;
-  --shadow: none;
-  --bw: 1.5px;
-  --head-font: var(--font-sans);
-  --bg: #f6f6f3;
-  --paper: #ffffff;
-  --ink: #16181d;
-  --ink-2: #4b5260;
-  --ink-3: #8b929e;
-  --line: #1d2026;
-  --line-2: #d6dae1;
-  --fill: #f3f5f8;
-  --accent: #1d5fbf;
-  --accent-bg: #e4ecf8;
-  --ok: #1d5fbf;
-  --ok-bg: #e4ecf8;
-  --err: #c62828;
-  --err-bg: #fbeaea;
-  --warn: #a8620a;
-  --warn-bg: #fdf3e2;
-  --head-bg: #16181d;
-  --head-fg: #ffffff;
-}
-html[data-theme="paper"][data-mode="dark"] {
-  color-scheme: dark;
-  --bg: #081322;
-  --paper: #0d1c31;
-  --ink: #e6edf7;
-  --ink-2: #a9b8cc;
-  --ink-3: #6b7f99;
-  --line: #c9d6e8;
-  --line-2: #23385a;
-  --fill: #12253f;
-  --accent: #6ea8ff;
-  --accent-bg: #16305a;
-  --ok: #6ea8ff;
-  --ok-bg: #16305a;
-  --err: #ff7070;
-  --err-bg: #3b1620;
-  --warn: #f0b14a;
-  --warn-bg: #3a2a10;
-  --head-bg: #e6edf7;
-  --head-fg: #081322;
-}
-html[data-theme="paper"][data-mode="auto"] {
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-html[data-theme="paper"][data-mode="auto"] {
-  --bg: #081322;
-  --paper: #0d1c31;
-  --ink: #e6edf7;
-  --ink-2: #a9b8cc;
-  --ink-3: #6b7f99;
-  --line: #c9d6e8;
-  --line-2: #23385a;
-  --fill: #12253f;
-  --accent: #6ea8ff;
-  --accent-bg: #16305a;
-  --ok: #6ea8ff;
-  --ok-bg: #16305a;
-  --err: #ff7070;
-  --err-bg: #3b1620;
-  --warn: #f0b14a;
-  --warn-bg: #3a2a10;
-  --head-bg: #e6edf7;
-  --head-fg: #081322;
-}
-}
-
-html[data-theme="shadcn"], html[data-theme="shadcn"][data-mode="light"] {
-  color-scheme: light;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --radius: 8px;
-  --shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
-  --bw: 1px;
-  --head-font: var(--font-sans);
-  --bg: #fafafa;
-  --paper: #ffffff;
-  --ink: #09090b;
-  --ink-2: #71717a;
-  --ink-3: #a1a1aa;
-  --line: #e4e4e7;
-  --line-2: #f0f0f2;
-  --fill: #f4f4f5;
-  --accent: #2563eb;
-  --accent-bg: #eff6ff;
-  --ok: #16a34a;
-  --ok-bg: #f0fdf4;
-  --err: #dc2626;
-  --err-bg: #fef2f2;
-  --warn: #d97706;
-  --warn-bg: #fffbeb;
-  --head-bg: #18181b;
-  --head-fg: #fafafa;
-}
-html[data-theme="shadcn"][data-mode="dark"] {
-  color-scheme: dark;
-  --bg: #09090b;
-  --paper: #121215;
-  --ink: #fafafa;
-  --ink-2: #a1a1aa;
-  --ink-3: #71717a;
-  --line: #27272a;
-  --line-2: #1c1c1f;
-  --fill: #18181b;
-  --accent: #60a5fa;
-  --accent-bg: #172554;
-  --ok: #4ade80;
-  --ok-bg: #052e16;
-  --err: #f87171;
-  --err-bg: #450a0a;
-  --warn: #fbbf24;
-  --warn-bg: #451a03;
-  --head-bg: #fafafa;
-  --head-fg: #18181b;
-}
-html[data-theme="shadcn"][data-mode="auto"] {
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-html[data-theme="shadcn"][data-mode="auto"] {
-  --bg: #09090b;
-  --paper: #121215;
-  --ink: #fafafa;
-  --ink-2: #a1a1aa;
-  --ink-3: #71717a;
-  --line: #27272a;
-  --line-2: #1c1c1f;
-  --fill: #18181b;
-  --accent: #60a5fa;
-  --accent-bg: #172554;
-  --ok: #4ade80;
-  --ok-bg: #052e16;
-  --err: #f87171;
-  --err-bg: #450a0a;
-  --warn: #fbbf24;
-  --warn-bg: #451a03;
-  --head-bg: #fafafa;
-  --head-fg: #18181b;
-}
-}
-
-html[data-theme="paper"], html[data-theme="paper"][data-mode="light"] {
-  color-scheme: light;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
-  --radius: 2px;
-  --shadow: none;
-  --bw: 1px;
-  --head-font: var(--font-serif);
-  --bg: #f5f2ea;
-  --paper: #fdfbf6;
-  --ink: #1f1c17;
-  --ink-2: #57514a;
-  --ink-3: #8c867b;
-  --line: #cbc3b4;
-  --line-2: #e5dfd3;
-  --fill: #f3eee4;
-  --accent: #8c2f1e;
-  --accent-bg: #f5e5df;
-  --ok: #2e6a3b;
-  --ok-bg: #e4efe5;
-  --err: #a3251b;
-  --err-bg: #f7e3e0;
-  --warn: #7f5300;
-  --warn-bg: #f6ecd6;
-  --head-bg: #1f1c17;
-  --head-fg: #fdfbf6;
-}
-html[data-theme="paper"][data-mode="dark"] {
-  color-scheme: dark;
-  --bg: #15130f;
-  --paper: #1c1a15;
-  --ink: #ebe5d8;
-  --ink-2: #b5ad9e;
-  --ink-3: #7b7467;
-  --line: #4a443a;
-  --line-2: #2d2a24;
-  --fill: #242119;
-  --accent: #e59a7d;
-  --accent-bg: #3a2219;
-  --ok: #8cc79a;
-  --ok-bg: #1c3122;
-  --err: #f0928a;
-  --err-bg: #3a1d1a;
-  --warn: #e3b866;
-  --warn-bg: #352a13;
-  --head-bg: #ebe5d8;
-  --head-fg: #15130f;
-}
-html[data-theme="paper"][data-mode="auto"] {
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-html[data-theme="paper"][data-mode="auto"] {
-  --bg: #15130f;
-  --paper: #1c1a15;
-  --ink: #ebe5d8;
-  --ink-2: #b5ad9e;
-  --ink-3: #7b7467;
-  --line: #4a443a;
-  --line-2: #2d2a24;
-  --fill: #242119;
-  --accent: #e59a7d;
-  --accent-bg: #3a2219;
-  --ok: #8cc79a;
-  --ok-bg: #1c3122;
-  --err: #f0928a;
-  --err-bg: #3a1d1a;
-  --warn: #e3b866;
-  --warn-bg: #352a13;
-  --head-bg: #ebe5d8;
-  --head-fg: #15130f;
-}
-}
-
-html:lang(zh-Hant)[data-theme][data-mode], html:lang(zh-TW)[data-theme][data-mode], html:lang(zh-HK)[data-theme][data-mode], html:lang(zh-MO)[data-theme][data-mode] {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
-html:lang(ja)[data-theme][data-mode] {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
-html:lang(he)[data-theme][data-mode] {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Hebrew", "Arial Hebrew", Arial, Roboto, "Helvetica Neue", sans-serif;
-}
-
-html {
-  --am-fs-title: calc(24px * var(--am-scale, 1));
-  --am-fs-stat: calc(17px * var(--am-scale, 1));
-  --am-fs-lead: calc(15.5px * var(--am-scale, 1));
-  --am-fs-heading: calc(15px * var(--am-scale, 1));
-  --am-fs-body: calc(14px * var(--am-scale, 1));
-  --am-fs-text: calc(13px * var(--am-scale, 1));
-  --am-fs-code: calc(12.5px * var(--am-scale, 1));
-  --am-fs-small: calc(12px * var(--am-scale, 1));
-  --am-fs-fine: calc(11.5px * var(--am-scale, 1));
-  --am-fs-label: calc(11px * var(--am-scale, 1));
-  --am-fs-tick: calc(10px * var(--am-scale, 1));
-  --am-fs-d-node: 13px;
-  --am-fs-d-field: 12px;
-  --am-fs-d-edge: 11.5px;
-  --am-fs-d-cluster: 11px;
-  --am-fs-d-step: 10px;
-  --am-fs-d-note: 12px;
-  --am-fs-d-badge: 11px;
-  --am-fs-d-chartCat: 12px;
-  --am-fs-d-chartTick: 11px;
-  --am-fs-d-chartVal: 11px;
-  --am-fs-d-chartLegend: 12px;
-  --am-fs-d-totalMin: 10px;
-  --am-fs-d-totalMax: 22px;
-  --am-fs-d-totalFit: 18px;
-  --am-fs-d-totalUnit: 12px;
-  --am-ln-annotPad: calc(14px * var(--am-scale, 1));
-  --am-ln-segLine: calc(16px * var(--am-scale, 1));
-  --am-ln-whenHeight: calc(24px * var(--am-scale, 1));
-  --am-ln-limitsTick: calc(16px * var(--am-scale, 1));
-  --am-ln-treeBadge: calc(15px * var(--am-scale, 1));
-}
-.am-toolbar, .am-lightbox-header {
-  --am-fs-title: 24px;
-  --am-fs-stat: 17px;
-  --am-fs-lead: 15.5px;
-  --am-fs-heading: 15px;
-  --am-fs-body: 14px;
-  --am-fs-text: 13px;
-  --am-fs-code: 12.5px;
-  --am-fs-small: 12px;
-  --am-fs-fine: 11.5px;
-  --am-fs-label: 11px;
-  --am-fs-tick: 10px;
-}
-
-/* Answer me with HTML base — uses theme variables only, never hard-coded colors (theme tokens and decorations: themes/{name}.js). Exception: the var() fallbacks of diagrams (flow / sequence) equal the blueprint light tokens, guarded by a test. */
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-sans); font-size: var(--am-fs-body); line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-code, pre, kbd { font-family: var(--font-mono); }
-/* Korean is written with spaces between words, so break lines at the spaces, not between syllables. A word longer than the line still breaks. */
-:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
-:lang(ko) :is(pre, code, kbd), :is(pre, code, kbd):lang(ko) { word-break: normal; overflow-wrap: normal; }
-
-/* ── Toolbar ─────────────────────────────── */
-.am-toolbar {
-  position: fixed; top: 12px; inset-inline-end: 12px; z-index: 10; display: flex; gap: 6px;
-}
-.am-btn {
-  font: 16px/1.25 var(--font-sans); color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line-2); border-radius: var(--radius); padding: 13px 12px; cursor: pointer;
-}
-.am-btn:hover { border-color: var(--ink-3); }
-.am-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.am-toolbar .am-btn[aria-disabled="true"] { opacity: .5; cursor: default; }
-.am-toolbar .am-btn[aria-disabled="true"]:hover { border-color: var(--line-2); }
-/* Theme and mode lists: a label and a native select inside one button-like box */
-.am-pick {
-  display: flex; align-items: center; gap: 6px; font: 16px/1.25 var(--font-sans); color: var(--ink-2); background: var(--paper);
-  border: 1px solid var(--line-2); border-radius: var(--radius); padding-block: 0; padding-inline: 10px 4px;
-}
-.am-pick:hover { border-color: var(--ink-3); }
-.am-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.am-pick select {
-  font: inherit; color: var(--ink); background: transparent; border: 0; padding: 6px 2px; cursor: pointer; outline: none;
-}
-.am-pick option { color: var(--ink); background: var(--paper); }
-
-/* ── Header ───────────────────────────────── */
-.am-head { margin: 0 0 20px; padding-inline-end: 300px; }
-/* The toolbar is fixed over the top corner, wider than the 300px reserved here. With the page script (src/runtime/page.js) the header drops that
-   reservation and floats a spacer of the toolbar's measured size instead: only the lines beside the toolbar get shorter, so the colophon never
-   runs under it and a title below it keeps the whole width. Without the script the fixed reservation stays. */
-.am-bar-fit .am-head { padding-inline-end: 0; }
-.am-bar-fit .am-head::before { content: ""; float: inline-end; width: var(--am-bar-w, 0px); height: var(--am-bar-h, 0px); }
-.am-head h1 { margin: 0; font-size: var(--am-fs-title); line-height: 1.25; letter-spacing: -0.01em; }
-.am-sub { margin: 4px 0 0; color: var(--ink-2); }
-.am-head-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: var(--am-fs-small); color: var(--ink-2); }
-.am-head-meta b { font-family: var(--font-mono); font-weight: 400; color: var(--ink-3); margin-inline-end: 6px; }
-.am-intro { margin-top: 12px; max-width: 80ch; }
-
-/* ── sheet template ────────────────────────── */
-.am-sheet { max-width: 780px; margin: 0 auto; padding: 32px 28px 40px; }
-.am-frame { position: relative; }
-.am-grid {
-  display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
-  gap: 20px; align-items: start;
-}
-.am-ruler { display: none; }
-.am-ruler span { flex: 1; display: flex; align-items: center; justify-content: center; }
-.am-ruler--top, .am-ruler--bottom { left: 18px; right: 18px; height: 18px; }
-.am-ruler--top { top: 0; }
-.am-ruler--bottom { bottom: 0; }
-.am-ruler--left, .am-ruler--right { top: 18px; bottom: 18px; width: 18px; flex-direction: column; }
-.am-ruler--left { left: 0; }
-.am-ruler--right { right: 0; }
-.am-ruler--top span + span, .am-ruler--bottom span + span { border-inline-start: 1px solid var(--line); }
-.am-ruler--left span + span, .am-ruler--right span + span { border-top: 1px solid var(--line); }
-
-/* ── Panels ───────────────────────────────── */
-.am-panel {
-  background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--radius);
-  box-shadow: var(--shadow); min-width: 0; overflow: hidden;
-}
-.am-panel-head {
-  display: flex; align-items: stretch; gap: 0; border-bottom: var(--bw) solid var(--line); min-height: 34px;
-}
-.am-panel-id {
-  display: flex; align-items: center; justify-content: center; min-width: 34px; padding: 0 8px;
-  background: var(--head-bg); color: var(--head-fg); font-weight: 600; font-size: var(--am-fs-body);
-}
-.am-panel-head h2 { margin: 0; padding: 7px 12px; font-size: var(--am-fs-heading); font-weight: 600; flex: 1; display: flex; align-items: center; }
-.am-panel-meta { align-self: center; padding: 0 12px; font: var(--am-fs-label)/1.3 var(--font-mono); color: var(--ink-2); text-align: end; }
-.am-panel-body { padding: 14px 16px 16px; }
-.am-panel-body > * + * { margin-top: 12px; }
-
-/* ── Markdown body ───────────────────────── */
-.am-md > :first-child { margin-top: 0; }
-.am-md > :last-child { margin-bottom: 0; }
-.am-md p { margin: 0 0 8px; }
-.am-md ul, .am-md ol { margin: 0 0 8px; padding-inline-start: 20px; }
-.am-md li + li { margin-top: 3px; }
-.am-md h3, .am-md h4 { margin: 14px 0 6px; font-size: var(--am-fs-text); }
-.am-md a { color: var(--accent); }
-/* A link inside a component (kv, timeline, tree, ask) sits outside .am-md: give it the same colour, not the browser default (#405). */
-.am-panel a { color: var(--accent); }
-.am-md blockquote { margin: 0 0 8px; padding: 2px 12px; border-inline-start: 3px solid var(--line-2); color: var(--ink-2); }
-.am-md :not(pre) > code { overflow-wrap: break-word; font-size: 0.9em; background: var(--fill); padding: 1px 5px; border-radius: 4px; }
-.am-md hr { border: 0; border-top: 1px solid var(--line-2); margin: 12px 0; }
-.am-md table { width: 100%; border-collapse: collapse; font-size: var(--am-fs-text); }
-.am-md th {
-  text-align: start; font: var(--am-fs-label)/1.3 var(--font-mono); color: var(--ink-2); font-weight: 400;
-  padding: 6px 10px; border-bottom: 1px solid var(--line-2);
-}
-/* th { text-align: start } outranks the align attribute from Markdown alignment, so restore right and center columns explicitly. */
-.am-md th[align="right"] { text-align: right; }
-.am-md th[align="center"] { text-align: center; }
-.am-md td { padding: 7px 10px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
-.am-md tbody tr:nth-child(even) td { background: var(--fill); }
-.am-table-wrap { overflow-x: auto; }
-/* A table short of room (src/runtime/layout-dom.js fitTables) breaks a long word inside its cell rather than hold its column at full width. */
-.am-table-wrap > table.am-table-fit th, .am-table-wrap > table.am-table-fit td, .am-table-wrap > table.am-table-fit :not(pre) > code { overflow-wrap: anywhere; }
-/* Images scale down to the panel and never past 70% of the window height, keeping their shape. */
-.am-md img { max-width: 100%; max-height: 70vh; height: auto; }
-.am-figure { margin: 0; text-align: center; }
-.am-figure img { display: block; margin: 0 auto; border: 1px solid var(--line-2); border-radius: var(--radius); }
-.am-figure figcaption { margin-top: 6px; font-size: var(--am-fs-small); line-height: 1.4; color: var(--ink-2); }
-.am-code {
-  margin: 0; padding: 12px 14px; background: var(--fill); border: 1px solid var(--line-2);
-  border-radius: var(--radius); overflow-x: auto; font-size: var(--am-fs-code); line-height: 1.5;
-}
-/* Ask: a decision the reader makes; the suggested option has a tag and starts unselected like the others */
-.am-ask { margin: 10px 0; padding: 10px 12px 8px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--fill); min-width: 0; }
-/* The question floats inside the box, so a long question wraps like text instead of riding on the border */
-.am-ask-q { float: left; width: 100%; padding: 0; margin-bottom: 4px; font-weight: 600; }
-/* Two columns: the control, then the label, tag and note, which wrap under the label and never under the control */
-.am-ask-opt { clear: both; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; padding: 5px 2px; cursor: pointer; }
-.am-ask-opt input { margin: 0; accent-color: var(--accent); position: relative; top: 2px; }
-.am-ask-tag { display: inline-block; font-size: var(--am-fs-label); line-height: 1.5; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 6px; white-space: nowrap; }
-.am-ask-note { display: block; color: var(--ink-2); }
-/* Options with a preview: the block under an option is the card's canvas. A dot grid reads as a drawing surface in every theme. */
-.am-ask-opts { clear: both; }
-.am-ask-card { min-width: 0; }
-.am-ask--cards .am-ask-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); align-items: stretch; }
-.am-ask--cards .am-ask-card {
-  display: flex; flex-direction: column; overflow: hidden;
-  background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius);
-}
-.am-ask--cards .am-ask-opt { padding: 9px 11px; }
-.am-ask-preview {
-  padding: 10px; overflow: hidden; border-top: 1px solid var(--line-2);
-  background-color: var(--fill);
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink-3) 38%, transparent) 1px, transparent 1px);
-  background-size: 12px 12px;
-}
-.am-ask--cards .am-ask-preview { flex: 1; cursor: pointer; }
-.am-ask-preview > :first-child { margin-top: 0; }
-.am-ask-preview > :last-child { margin-bottom: 0; }
-/* A diagram keeps the card width, also on a phone, where a panel diagram may scroll instead. */
-.am-ask-preview .am-diagram { overflow: visible; }
-.am-ask-preview .am-diagram > svg { max-width: 100%; height: auto; }
-.am-ask-preview > svg { display: block; max-width: 100%; height: auto; }
-/* Comment box under each panel, and the Reply sheet */
-.am-comment-btn {
-  display: flex; flex-shrink: 0; align-self: center; margin-block: 0; margin-inline: auto 6px; color: var(--ink-3); background: transparent;
-  border: 1px solid transparent; border-radius: var(--radius); padding: 3px; cursor: pointer;
-}
-.am-panel-meta + .am-comment-btn { margin-inline-start: 0; }
-.am-panel:hover .am-comment-btn, .am-comment-btn:focus-visible, .am-comment-btn[aria-expanded="true"] { border-color: var(--line-2); color: var(--ink-2); }
-.am-panel .am-comment-btn.am-comment-btn--on { color: var(--accent); border-color: var(--accent); }
-.am-panel--bare { position: relative; }
-.am-panel--bare > .am-comment-btn { position: absolute; top: 4px; inset-inline-end: 0; }
-.am-comment { padding: 0 14px 12px; }
-.am-comment textarea, .am-reply textarea {
-  width: 100%; font: var(--am-fs-text)/1.5 var(--font-sans); color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line-2); border-radius: var(--radius); padding: 8px 10px; resize: vertical;
-}
-.am-comment textarea:focus-visible, .am-reply textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.am-btn--reply { color: var(--paper); background: var(--ink); border-color: var(--ink); }
-.am-btn--reply:hover { opacity: .88; }
-.am-reply {
-  width: min(640px, calc(100vw - 32px)); padding: 16px; color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,.25);
-}
-.am-reply::backdrop { background: rgba(0,0,0,.35); }
-.am-reply-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 10px; }
-.am-reply-head span { color: var(--ink-2); font-size: var(--am-fs-text); }
-.am-reply textarea { font-family: var(--font-mono); font-size: var(--am-fs-code); }
-.am-reply-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
-.am-reply .am-btn:disabled { opacity: .5; cursor: default; }
-/* The sheet shows the reply drawn (src/runtime/reply-view.js), each line in its own direction; the Markdown that Copy copies sits under a fold. */
-.am-reply-view {
-  max-height: min(60vh, 26em); overflow: auto; padding: 10px 12px; font: var(--am-fs-body)/1.6 var(--font-sans); color: var(--ink);
-  background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); overflow-wrap: anywhere;
-}
-.am-reply-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.am-reply-view > div { text-align: start; unicode-bidi: isolate; }
-.am-rv-gap { height: .5em; }
-.am-rv-h1 { font-weight: 700; font-size: var(--am-fs-heading); }
-.am-rv-h2 { font-weight: 700; color: var(--ink-2); margin-top: 2px; }
-.am-rv-tag {
-  display: inline-block; min-width: 1.6em; padding: 0 4px; font-size: var(--am-fs-small); line-height: 1.5; text-align: center;
-  color: var(--ink-2); border: 1px solid var(--line-2); border-radius: var(--radius);
-}
-.am-rv-a { padding-inline-start: 1.6em; }
-.am-rv-a em { color: var(--ink-2); }
-.am-rv-quote { margin-inline-start: 1em; padding-inline-start: 10px; border-inline-start: 3px solid var(--line-2); color: var(--ink-2); white-space: pre-wrap; }
-.am-reply-raw summary { margin-top: 10px; margin-bottom: 6px; font-size: var(--am-fs-small); color: var(--ink-2); cursor: pointer; }
-/* The bar at the bottom of the page: counts and one-click copy, so the reader need not go to the Reply button at the top. */
-.am-reply-bar {
-  position: fixed; inset-block-end: 16px; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100vw - 24px);
-  z-index: 10; display: flex; align-items: center; gap: 10px; padding-block: 8px; padding-inline: 14px 8px; font-size: var(--am-fs-text);
-  color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(0,0,0,.18);
-}
-.am-reply-bar[hidden] { display: none; }
-.am-reply-bar-count { color: var(--ink-2); }
-.am-reply-bar .am-btn { flex: none; white-space: nowrap; }
-body.am-has-reply-bar { padding-block-end: 72px; }
-@media (max-width: 480px) {
-  .am-reply-bar { inset-inline: 12px; width: auto; justify-content: space-between; }
-}
-/* Code block: a header (title or path:lines, language, copy), then one span per line; numbered blocks show the line number in a gutter */
-.am-codeblock { margin: 10px 0; min-width: 0; }
-.am-codeblock .am-code { border-top-left-radius: 0; border-top-right-radius: 0; padding: 10px 0; }
-.am-code-head {
-  display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; font: var(--am-fs-small)/1.3 var(--font-sans); color: var(--ink-2);
-  background: var(--paper); border: 1px solid var(--line-2); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0;
-}
-.am-code-title { font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.am-code-lang { margin-left: auto; color: var(--ink-3); text-transform: lowercase; }
-.am-code-copy { font: 16px/1.25 var(--font-sans); color: var(--ink-2); background: transparent; border: 1px solid var(--line-2); border-radius: var(--radius); padding: 4px 8px; cursor: pointer; margin-left: auto; }
-.am-code-lang + .am-code-copy { margin-left: 0; }
-.am-code-copy:hover { border-color: var(--ink-3); color: var(--ink); }
-.am-code-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.am-code code { display: block; min-width: max-content; }
-.am-ln { display: block; padding: 0 14px; min-height: 1.5em; white-space: pre; }
-.am-ln--hl { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
-.am-code--num .am-ln::before {
-  content: attr(data-n); display: inline-block; width: 3.5ch; margin-right: 12px; text-align: right; color: var(--ink-3);
-  user-select: none; -webkit-user-select: none;
-}
-
-/* ── Status badges ok / no / warn ──────────────── */
-/* A long note wraps beside its icon, so it does not push the table past a narrow panel; one long word breaks too (break-word, not anywhere, which would let a table squeeze its columns to one word per line). The note is one flex item, so the spaces around its inline tags stay. */
-.am-status { display: inline-flex; align-items: flex-start; max-width: 100%; font-weight: 500; }
-.am-status-icon { flex: none; }
-.am-status-text { min-width: 0; overflow-wrap: break-word; }
-.am-status--ok { color: var(--ok); }
-.am-status--no { color: var(--err); }
-.am-status--warn { color: var(--warn); }
-.am-status-icon { display: inline-block; width: 1.1em; font-weight: 700; }
-
-/* ── callout ─────────────────────────────── */
-.am-callout {
-  border: 1px solid var(--line-2); border-inline-start: 3px solid var(--accent); background: var(--accent-bg);
-  padding: 10px 14px; border-radius: var(--radius);
-}
-.am-callout--ok { border-inline-start-color: var(--ok); background: var(--ok-bg); }
-.am-callout--warn { border-inline-start-color: var(--warn); background: var(--warn-bg); }
-.am-callout--err { border-inline-start-color: var(--err); background: var(--err-bg); }
-.am-callout-title { font-weight: 600; margin-bottom: 4px; }
-
-/* ── kv title block ─────────────────────────── */
-.am-kv {
-  display: grid; grid-template-columns: repeat(var(--kv-cols, 2), minmax(0, 1fr)); margin: 0;
-  border-top: var(--bw) solid var(--line); border-inline-start: var(--bw) solid var(--line);
-}
-.am-kv-cell { border-inline-end: var(--bw) solid var(--line); border-bottom: var(--bw) solid var(--line); padding: 6px 10px 8px; min-width: 0; }
-.am-kv-cell--wide { grid-column: 1 / -1; }
-.am-kv dt { font: var(--am-fs-label)/1.4 var(--font-mono); color: var(--ink-2); }
-.am-kv dd { margin: 2px 0 0; font-size: var(--am-fs-body); font-weight: 500; overflow-wrap: anywhere; }
-.am-kv-cell--wide dd { font-size: var(--am-fs-stat); font-weight: 600; }
-
-/* ── timeline ────────────────────────────── */
-.am-timeline { list-style: none; margin: 0; padding: 0; }
-.am-timeline--h { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); padding-top: 4px; }
-/* Every item spans the same four rows (date, dot, title, text) through subgrid, so a date that wraps to two lines moves every dot down
-   together instead of running into its own. The axis is drawn from each dot to both edges of its item; the item clips it, and the first
-   and last items leave out their outer half. Do not make the li a size container: Chrome then ignores subgrid. */
-.am-timeline--h { grid-template-rows: repeat(4, auto); }
-.am-timeline--h li { position: relative; text-align: center; padding: 0 6px; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; overflow-x: clip; }
-.am-timeline--h .am-tl-dot::before, .am-timeline--h .am-tl-dot::after {
-  content: ""; position: absolute; top: calc(50% - var(--bw) / 2); width: 100vw; border-top: var(--bw) solid var(--line);
-}
-.am-timeline--h .am-tl-dot::before { inset-inline-end: calc(100% + var(--bw)); }
-.am-timeline--h .am-tl-dot::after { inset-inline-start: calc(100% + var(--bw)); }
-.am-timeline--h li:first-child .am-tl-dot::before, .am-timeline--h li:last-child .am-tl-dot::after { content: none; }
-.am-tl-when { display: block; font-size: var(--am-fs-heading); font-weight: 500; min-height: var(--am-ln-whenHeight); align-self: end; }
-.am-tl-dot {
-  position: relative; display: block; width: 11px; height: 11px; margin: 2px auto 8px;
-  border: var(--bw) solid var(--line); border-radius: 50%; background: var(--paper);
-}
-.am-tl-item--hi .am-tl-dot { background: var(--hi-stroke, var(--accent)); border-color: var(--hi-stroke, var(--accent)); }
-.am-tl-title { display: block; font-size: var(--am-fs-code); font-weight: 500; overflow-wrap: break-word; min-width: 0; }
-.am-tl-text { display: block; font-size: var(--am-fs-small); color: var(--ink-2); line-height: 1.45; overflow-wrap: break-word; min-width: 0; }
-.am-timeline--v li { position: relative; padding: 0 0 14px; padding-inline-start: 22px; }
-.am-timeline--v li::before { content: ""; position: absolute; inset-inline-start: 5px; top: 6px; bottom: -6px; border-inline-start: var(--bw) solid var(--line-2); }
-.am-timeline--v li:last-child::before { display: none; }
-.am-timeline--v .am-tl-dot { position: absolute; inset-inline-start: 0; top: 4px; margin: 0; }
-.am-timeline--v .am-tl-when { display: inline; height: auto; font: var(--am-fs-small) var(--font-mono); color: var(--ink-2); margin-inline-end: 8px; }
-.am-timeline--v .am-tl-title { display: inline; font-size: var(--am-fs-body); }
-.am-timeline--v .am-tl-text { margin-top: 2px; }
-/* .am-tl-wrap is the container (src/components/timeline.js): a horizontal timeline answers to the width it has, not to the width of the window, since a
-   sheet puts panels two or three to a row. Below 560 px (about 90 px for each of the six items a timeline has by default) its dates
-   wrap and the dots cover them, so it lays out like timeline v: line and dots at the start, text beside them. */
-.am-tl-wrap { container-type: inline-size; }
-@container (max-width: 560px) {
-  .am-timeline--h { display: block; padding-top: 0; }
-  .am-timeline--h li { display: block; overflow-x: visible; text-align: start; padding: 0 0 14px; padding-inline-start: 22px; }
-  .am-timeline--h .am-tl-dot::before, .am-timeline--h .am-tl-dot::after { content: none; }
-  .am-timeline--h li::before {
-    content: ""; position: absolute; top: 6px; bottom: -6px; inset-inline-start: 5px; inset-inline-end: auto; border-top: 0; border-inline-start: var(--bw) solid var(--line-2);
-  }
-  .am-timeline--h li:last-child::before { display: none; }
-  .am-timeline--h .am-tl-dot { position: absolute; inset-inline-start: 0; top: 4px; margin: 0; }
-  .am-timeline--h .am-tl-when { display: inline; height: auto; font: var(--am-fs-small) var(--font-mono); color: var(--ink-2); margin-inline-end: 8px; }
-  .am-timeline--h .am-tl-title { display: inline; font-size: var(--am-fs-body); }
-  .am-timeline--h .am-tl-text { margin-top: 2px; }
-}
-
-/* ── annot sentence notes ──────────────────────── */
-.am-annot + .am-annot { border-top: 1px solid var(--line-2); padding-top: 12px; }
-.am-annot-head { display: flex; justify-content: space-between; gap: 12px; font-size: var(--am-fs-text); font-weight: 600; margin-bottom: 8px; }
-.am-annot-meta { font: var(--am-fs-label) var(--font-mono); font-weight: 400; color: var(--ink-2); }
-.am-annot-scroll { overflow-x: auto; }
-.am-annot-line {
-  position: relative; display: inline-block; white-space: pre; font: var(--am-fs-body)/1.6 var(--font-mono);
-  padding-bottom: calc(var(--rows, 0) * (var(--am-ln-segLine) + 1px) + var(--am-ln-annotPad));
-}
-.am-annot-line--wrap { display: block; white-space: normal; padding-bottom: 10px; }
-.am-annot-line--wrap .am-seg { white-space: nowrap; }
-.am-seg { position: relative; }
-.am-seg::after {
-  content: ""; position: absolute; left: 1px; right: 1px; top: calc(100% + 1px); height: 5px;
-  border: 1px solid var(--accent); border-top: 0;
-}
-.am-seg-n {
-  position: absolute; inset-inline-start: 0; top: calc(100% + 8px + var(--row, 0) * (var(--am-ln-segLine) + 1px));
-  font: var(--am-fs-label)/var(--am-ln-segLine) var(--font-sans); color: var(--accent); white-space: nowrap;
-}
-.am-seg--err { color: var(--err); }
-.am-seg--err::after { border-color: var(--err); }
-.am-seg--err .am-seg-n { color: var(--err); }
-.am-annot-caption { font-size: var(--am-fs-small); color: var(--ink-2); }
-
-/* ── limits bars ───────────────────────── */
-.am-lim + .am-lim { margin-top: 14px; }
-.am-lim-head { display: flex; justify-content: space-between; gap: 12px; font-size: var(--am-fs-text); margin-bottom: 4px; }
-.am-lim-val { font: var(--am-fs-small) var(--font-mono); color: var(--accent); white-space: nowrap; }
-.am-lim-track { position: relative; height: 12px; border: 1px solid var(--line-2); background: var(--fill); border-radius: calc(var(--radius) / 2); }
-.am-lim-fill { position: absolute; inset-inline-start: 0; top: 0; bottom: 0; background: var(--accent-bg); border-inline-end: 1px solid var(--accent); }
-.am-lim-mark { position: absolute; top: -4px; bottom: -4px; border-left: 2px solid var(--accent); }
-.am-lim.is-over .am-lim-fill { background: var(--err-bg); border-inline-end-color: var(--err); }
-.am-lim.is-over .am-lim-val { color: var(--err); }
-.am-lim-ticks { position: relative; height: var(--am-ln-limitsTick); font: var(--am-fs-tick)/var(--am-ln-limitsTick) var(--font-mono); color: var(--ink-3); }
-.am-lim-ticks span { position: absolute; transform: translateX(-50%); }
-.am-lim-ticks span:first-child { transform: none; }
-.am-lim-note { font-size: var(--am-fs-label); color: var(--ink-2); margin-inline-start: 6px; }
-
-/* ── tree ─────────────────────────── */
-.am-tree { font-size: var(--am-fs-text); }
-.am-tree-root { display: flex; justify-content: center; position: relative; padding-bottom: 18px; }
-.am-tree-root::after { content: ""; position: absolute; bottom: 0; left: 50%; height: 18px; border-left: var(--bw) solid var(--line); }
-.am-tree-root--solo { padding-bottom: 12px; }
-.am-tree-root--solo::after { display: none; }
-.am-tree-box {
-  border: var(--node-width, var(--bw)) solid var(--node-stroke, var(--line)); background: var(--node-fill, var(--paper)); padding: 6px 14px; text-align: center;
-  border-radius: var(--node-radius, var(--radius)); font-weight: 600; color: var(--node-text, inherit); filter: var(--node-shadow, none);
-}
-/* A word longer than its column (an IP, an email, a hash) breaks instead of running over the next column. anywhere, not break-word,
-   so the column's min-content width shrinks too; the wbr breaks that tree.js adds still give the preferred break points. */
-.am-tree-box, .am-tree-list li { overflow-wrap: anywhere; }
-.am-tree-box small { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--am-fs-small); }
-/* The root box and a highlighted box are emphasis: they take the highlight tokens. With none set the root box keeps its accent tint and a highlighted box looks like any other. */
-.am-tree-box--root, .am-tree-box--hi { border-color: var(--hi-stroke, var(--node-stroke, var(--line))); color: var(--hi-text, var(--node-text, inherit)); }
-.am-tree-box--root { background: var(--hi-fill, var(--accent-bg)); }
-.am-tree-box--hi { background: var(--hi-fill, var(--node-fill, var(--paper))); }
-.am-tree-box--root small, .am-tree-box--hi small { color: var(--hi-text, var(--ink-2)); }
-.am-tree-box--root { font-size: var(--am-fs-heading); padding: 8px 28px; }
-.am-tree-cols { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
-.am-tree-col { position: relative; padding: 18px 8px 0; min-width: 0; }
-.am-tree-col::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: var(--bw) solid var(--line); }
-.am-tree-col:first-child::before { inset-inline-start: 50%; }
-.am-tree-col:last-child::before { inset-inline-end: 50%; }
-.am-tree-col::after { content: ""; position: absolute; top: 0; left: 50%; height: 18px; border-left: var(--bw) solid var(--line); }
-/* A forest (no single root) has nothing above its columns, so they draw no connectors. */
-.am-tree-cols--free > .am-tree-col { padding-top: 0; }
-.am-tree-cols--free > .am-tree-col::before, .am-tree-cols--free > .am-tree-col::after { content: none; }
-.am-tree-list, .am-tree-list ul { list-style: none; margin: 0; padding: 0; }
-.am-tree-col > .am-tree-list { margin: 8px 0 0; margin-inline-start: 14px; }
-.am-tree-list ul { margin-inline-start: 16px; }
-.am-tree-list li { position: relative; padding: 3px 0; padding-inline-start: 18px; }
-.am-tree-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.95em; width: 12px; border-top: 1px solid var(--ink-3); }
-.am-tree-list li::after { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; border-inline-start: 1px solid var(--ink-3); }
-.am-tree-list li:last-child::after { bottom: auto; height: 0.95em; }
-.am-tree-tag { font: var(--am-fs-label) var(--font-mono); color: var(--ink-3); margin-inline-end: 4px; }
-.am-tree code { font: var(--am-fs-small) var(--font-mono); }
-.am-tree-sub { display: block; font-size: var(--am-fs-fine); color: var(--ink-2); }
-.am-tree-hi > .am-tree-label { color: var(--accent); font-weight: 600; }
-
-/* ── Diagrams (flow / sequence) ───────────────── */
-.am-diagram { margin: 0; overflow-x: auto; text-align: center; }
-/* A box that hides content past its left or right edge fades that edge (src/runtime/page.js sets the classes). A diagram keeps its
-   top row out of the fade: the expand button sits there at the end edge. */
-.am-more-left, .am-more-right {
-  --am-fade-l: #000; --am-fade-r: #000;
-  mask-image: linear-gradient(to right, var(--am-fade-l), #000 48px, #000 calc(100% - 48px), var(--am-fade-r));
-}
-.am-more-left { --am-fade-l: transparent; }
-.am-more-right { --am-fade-r: transparent; }
-.am-diagram.am-more-left, .am-diagram.am-more-right {
-  mask-image: linear-gradient(#000, #000), linear-gradient(to right, var(--am-fade-l), #000 48px, #000 calc(100% - 48px), var(--am-fade-r));
-  mask-size: 100% 32px, 100% 100%; mask-repeat: no-repeat;
-}
-/* Embedded previews can lose html[data-theme]; the fallbacks keep diagrams readable, and defined theme variables still win. */
-.am-diagram svg { max-width: 100%; height: auto; font-family: var(--font-sans, sans-serif); }
-.am-diagram text { fill: var(--ink, #16181d); font-size: var(--am-fs-d-node); }
-/* Diagram tokens (docs/reference.md, "Diagram tokens"): each painted part reads an optional token and falls back to the look it always had,
-   so a theme that sets none of them draws the same diagram. Font family, size and weight are not tokens: diagram text is measured for the sans font. */
-.am-node-shape { fill: var(--node-fill, var(--paper, #ffffff)); stroke: var(--node-stroke, var(--line, #1d2026)); stroke-width: var(--node-width, var(--bw, 1.5px)); filter: var(--node-shadow, none); }
-/* A cylinder is two shapes (body, then cap): only the body casts the shadow. */
-.am-node-shape ~ .am-node-shape { filter: none; }
-/* The corner radius is an SVG attribute (the fallback for Safari before 17.4, which ignores a CSS rx); the default here equals the attribute. A pill and a diamond keep their shape. */
-.am-node--rect .am-node-shape, .am-node--er .am-node-shape { rx: var(--node-radius, 3px); }
-/* A state is a rounded rectangle; the default matches the rx attribute state.js writes, for Safari before 17.4. */
-.am-node--state .am-node-shape { rx: var(--node-radius, 8px); }
-/* The initial pseudo-state is a filled dot, the final one a ringed dot; both take the node tokens, so every theme draws them. */
-.am-diagram .am-state-dot { fill: var(--node-stroke, var(--line, #1d2026)); }
-.am-diagram .am-state-ring { fill: var(--node-fill, var(--paper, #ffffff)); stroke: var(--node-stroke, var(--line, #1d2026)); stroke-width: var(--node-width, var(--bw, 1.5px)); }
-.am-diagram .am-state-core { fill: var(--node-stroke, var(--line, #1d2026)); }
-.am-node--hi .am-node-shape { fill: var(--hi-fill, var(--accent-bg, #e4ecf8)); stroke: var(--hi-stroke, var(--accent, #1d5fbf)); }
-.am-diagram .am-node-text { fill: var(--node-text, var(--ink, #16181d)); }
-.am-node--hi text { fill: var(--hi-text, var(--accent, #1d5fbf)); font-weight: 600; }
-.am-diagram .am-node--hi .am-node-text { fill: var(--hi-text, var(--accent, #1d5fbf)); }
-.am-edge { fill: none; stroke: var(--edge-color, var(--ink-2, #4b5260)); stroke-width: var(--edge-width, 1.3); }
-.am-edge--dashed { stroke-dasharray: 5 4; }
-.am-class-hollow { fill: var(--paper, #ffffff); stroke: var(--edge-color, var(--ink-2, #4b5260)); stroke-width: var(--edge-width, 1.3); }
-.am-arrow { fill: var(--edge-color, var(--ink-2, #4b5260)); }
-.am-edge-label rect { fill: var(--paper, #ffffff); }
-.am-diagram .am-edge-label text { fill: var(--edge-label, var(--accent, #1d5fbf)); font-size: var(--am-fs-d-edge); }
-.am-cluster { fill: var(--cluster-fill, var(--fill, #f3f5f8)); stroke: var(--cluster-stroke, var(--line-2, #d6dae1)); stroke-width: 1; stroke-dasharray: 4 3; }
-.am-diagram .am-cluster-label { fill: var(--ink-2, #4b5260); font: var(--am-fs-d-cluster) var(--font-mono, monospace); }
-/* The PK / FK / UK marks of an entity follow the node text, and the highlighted text in a highlighted entity, so they stay readable on the theme's fills. */
-.am-diagram .am-er-key { fill: var(--node-text, var(--ink-2, #4b5260)); }
-.am-diagram .am-node--hi .am-er-key { fill: var(--hi-text, var(--ink-2, #4b5260)); }
-/* API contracts use the existing prose and table styles; the endpoint keeps its protocol punctuation left to right. */
-.am-api-contract + .am-api-contract { margin-block-start: 20px; padding-block-start: 16px; border-block-start: 1px solid var(--line-2); }
-.am-api-endpoint { display: flex; gap: 10px; align-items: baseline; overflow-wrap: anywhere; }
-.am-api-endpoint strong { color: var(--accent); }
-/* The target is inline code, whose break-word keeps a flex item at its full word width; min-width: 0 lets it shrink and wrap. */
-.am-api-endpoint > code { min-width: 0; }
-.am-api .am-api-section h4 { margin: 16px 0 6px; font-size: var(--am-fs-text); }
-.am-api .am-api-section h4 code { font-weight: 400; }
-.am-api .am-api-section table { margin: 0; table-layout: fixed; }
-.am-api th:first-child { width: 28%; }
-.am-api th, .am-api td { overflow-wrap: anywhere; }
-.am-api tbody th { font: inherit; vertical-align: top; padding-block: 7px; }
-/* Keep field code chips visible on every contract row; Markdown's stripe uses the same fill as inline code. */
-.am-api tbody tr:nth-child(even) td { background: transparent; }
-.am-lifeline { stroke: var(--lifeline-color, var(--ink-3, #8b929e)); stroke-width: 1; stroke-dasharray: 4 4; }
-/* An actor (and the box of a divider) looks like a node unless the theme sets the actor tokens. */
-.am-actor { fill: var(--actor-fill, var(--node-fill, var(--paper, #ffffff))); stroke: var(--actor-stroke, var(--node-stroke, var(--line, #1d2026))); stroke-width: var(--node-width, var(--bw, 1.5px)); filter: var(--node-shadow, none); rx: var(--node-radius, 2px); }
-.am-diagram .am-actor-text { fill: var(--actor-text, var(--node-text, var(--ink, #16181d))); }
-.am-note { fill: var(--note-fill, var(--warn-bg, #fdf3e2)); stroke: var(--note-stroke, var(--warn, #a8620a)); stroke-width: var(--note-width, 1); rx: var(--note-radius, 2px); }
-.am-diagram .am-step { fill: var(--ink-3, #8b929e); font: var(--am-fs-d-step) var(--font-mono, monospace); }
-
-.am-diagram-expand {
-  /* In flow and sticky: it sits at the end edge (right on a left-to-right page) and stays in view when the diagram scrolls sideways.
-     It takes its own row above the drawing, so it never covers a node at the top-right corner of the drawing. */
-  position: sticky; inset-inline-start: calc(100% - 36px); z-index: 2;
-  display: flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; padding: 0; margin: 0 0 4px; margin-inline: auto 8px;
-  color: var(--ink-2); background: var(--paper);
-  border: var(--bw, 1px) solid var(--line-2); border-radius: var(--radius);
-  cursor: pointer; opacity: 0.72;
-  transition: opacity 0.15s, color 0.15s, border-color 0.15s, background 0.15s;
-}
-.am-diagram:hover .am-diagram-expand,
-.am-diagram-expand:focus-visible { opacity: 1; }
-.am-diagram-expand:hover {
-  opacity: 1; color: var(--ink); border-color: var(--accent); background: var(--fill);
-}
-.am-diagram-expand:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-/* ── Diagram Lightbox and Pan-Zoom Viewer ─────────── */
-.am-lightbox {
-  position: fixed; inset: 0; z-index: 1000;
-  display: flex; flex-direction: column;
-  touch-action: none;
-}
-.am-lightbox[hidden] { display: none !important; }
-
-.am-lightbox-backdrop {
-  position: absolute; inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.am-lightbox-header {
-  position: absolute; top: 12px; left: 24px; right: 24px; height: 36px;
-  display: flex; align-items: center; justify-content: space-between;
-  z-index: 10; pointer-events: none;
-}
-.am-lightbox-title {
-  display: inline-flex; align-items: center; gap: 8px;
-  color: rgba(255, 255, 255, 0.92);
-  font: var(--am-fs-text)/1 var(--font-sans, sans-serif); font-weight: 500;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-  pointer-events: auto;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw;
-}
-.am-lightbox-title svg { stroke: rgba(255, 255, 255, 0.85); flex-shrink: 0; }
-.am-lightbox-actions {
-  display: flex; align-items: center; gap: 8px; pointer-events: auto;
-}
-.am-lightbox-close {
-  width: 32px; height: 32px;
-  background: var(--paper);
-  border: var(--bw, 1px) solid var(--line-2);
-  border-radius: 50%;
-  color: var(--ink);
-  font-size: var(--am-fs-heading); line-height: 1;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: background 0.15s, color 0.15s, transform 0.15s, border-color 0.15s;
-}
-.am-lightbox-close:hover {
-  color: var(--accent); border-color: var(--accent); background: var(--fill); transform: scale(1.05);
-}
-.am-lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-.am-lightbox-stage {
-  position: absolute;
-  top: 54px; bottom: 20px; left: 24px; right: 24px;
-  background: var(--paper);
-  border: var(--bw, 1px) solid var(--line-2);
-  border-radius: max(var(--radius), 14px);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.am-lightbox-stage.am-panning { cursor: grabbing; }
-
-.am-lightbox-canvas {
-  position: absolute; left: 0; top: 0;
-  transform-origin: 0 0;
-  pointer-events: none;
-}
-/* Only while the reader drags: a will-change layer keeps the bitmap it drew at the first scale and stretches it, so a zoomed-in diagram looks blurry (#430). */
-.am-lightbox-stage.am-panning .am-lightbox-canvas { will-change: transform; }
-.am-lightbox-canvas svg {
-  max-width: none !important;
-  max-height: none !important;
-  display: block;
-  font-family: var(--font-sans, sans-serif);
-}
-
-/* ── doc template ────────────────────────── */
-.am-doc { max-width: 916px; margin: 0 auto; padding: 40px 28px 64px; }
-.am-doc-layout { position: relative; }
-/* The outline rail: a zero-height sticky strip whose child hangs 8px outside the body on the chosen side. "start" and "end" are
-   logical, so the rail mirrors on a right-to-left page. data-flow says which way the label and the list open: "out" away from the
-   body, "in" over it (src/runtime/outline.js picks it from the room left in the viewport; the markup starts with "in"). */
-/* Above panels and the diagram expand button (2), below the fixed toolbar and reply bar (10). */
-.am-toc { position: sticky; top: 72px; height: 0; z-index: 5; font-size: var(--am-fs-text); }
-.am-outline { position: absolute; top: 0; inset-inline-start: calc(100% + 8px); }
-.am-toc[data-side="start"] .am-outline { inset-inline-start: auto; inset-inline-end: calc(100% + 8px); }
-.am-outline > summary { display: block; width: 16px; list-style: none; cursor: pointer; border-radius: 4px; }
-.am-outline > summary::-webkit-details-marker { display: none; }
-.am-outline > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.am-ticks { display: flex; flex-direction: column; max-height: calc(100vh - 100px); }
-.am-tick { position: relative; display: block; font-style: normal; flex: 0 1 9px; min-height: 2px; }
-.am-tick::before { content: ""; position: absolute; inset-inline: 3px; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--ink-3); opacity: .55; }
-.am-tick:hover::before, .am-tick.is-peek::before { background: var(--ink); opacity: 1; }
-.am-tick.is-current::before { inset-inline: 0; height: 3px; margin-top: -1.5px; background: var(--accent); opacity: 1; }
-.am-tick::after {
-  content: attr(data-title); display: none; position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; pointer-events: none;
-  max-width: min(240px, calc(100vw - 48px)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding: 3px 8px; font-size: var(--am-fs-small); color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
-}
-.am-tick:hover::after, .am-tick.is-peek::after { display: block; }
-.am-outline[open] .am-tick::after { display: none; }
-.am-outline-list {
-  position: absolute; top: -6px; z-index: 2; margin: 0; padding: 6px; list-style: none;
-  width: min(240px, calc(100vw - 48px)); max-height: calc(100vh - 96px); overflow-y: auto;
-  background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
-}
-.am-outline-list a { display: block; padding: 5px 8px; color: var(--ink-2); text-decoration: none; border-radius: 4px; border-inline-start: 2px solid transparent; }
-.am-outline-list a:hover { color: var(--ink); background: var(--line-2); }
-.am-outline-list a[aria-current="true"] { color: var(--ink); font-weight: 600; border-inline-start-color: var(--accent); }
-.am-outline-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-/* Opens toward inline-end: end rail flowing out, start rail flowing in. Otherwise toward inline-start. */
-.am-toc[data-side="end"][data-flow="out"] .am-tick::after, .am-toc[data-side="start"][data-flow="in"] .am-tick::after,
-.am-toc[data-side="end"][data-flow="out"] .am-outline-list, .am-toc[data-side="start"][data-flow="in"] .am-outline-list { inset-inline-start: calc(100% + 6px); }
-.am-toc[data-side="start"][data-flow="out"] .am-tick::after, .am-toc[data-side="end"][data-flow="in"] .am-tick::after,
-.am-toc[data-side="start"][data-flow="out"] .am-outline-list, .am-toc[data-side="end"][data-flow="in"] .am-outline-list { inset-inline-end: calc(100% + 6px); }
-@media (prefers-reduced-motion: no-preference) {
-  .am-outline[open] .am-outline-list { animation: am-outline-in .14s ease-out; }
-  .am-tick::before { transition: inset-inline .12s, height .12s, opacity .12s; }
-}
-@keyframes am-outline-in { from { opacity: 0; } to { opacity: 1; } }
-.am-doc-body > .am-panel + .am-panel { margin-top: 20px; }
-
-/* ── Responsive and print ─────────────────────────── */
-@media (max-width: 1100px) {
-  .am-grid { grid-template-columns: minmax(0, 1fr); }
-  .am-grid > .am-panel { grid-column: auto !important; }
-  .am-grid > .am-panel.am-span-wide { grid-column: 1 / -1 !important; }
-  .am-grid.am-grid--single { grid-template-columns: minmax(0, 1fr); } /* cols: 1 stays one column */
-}
-@media (max-width: 760px) {
-  .am-sheet, .am-doc { padding: 56px 12px 24px; }
-  /* The toolbar holds more controls than a phone fits on one row. It scrolls sideways in place, so Theme and Mode stay reachable
-     and the page keeps the 56px top padding for one row. The rings focus draws outside a button are clipped by that scroll box. */
-  .am-toolbar { max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
-  .am-toolbar::-webkit-scrollbar { display: none; }
-  .am-toolbar > * { flex: none; }
-  .am-toolbar .am-btn:focus-visible, .am-toolbar .am-pick:focus-within { outline-offset: -2px; }
-  .am-head { padding-inline-end: 0; }
-  .am-bar-fit .am-head::before { display: none; }
-  .am-grid { grid-template-columns: minmax(0, 1fr); }
-  .am-grid > .am-panel.am-span-wide { grid-column: auto !important; }
-  /* The rail hugs the viewport edge inside a strip of its own, so it never covers text and never pushes the body down. */
-  .am-doc-layout--rail-end { padding-inline-end: 18px; }
-  .am-doc-layout--rail-start { padding-inline-start: 18px; }
-  .am-toc[data-side="end"] .am-outline { inset-inline-start: auto; inset-inline-end: -17px; }
-  .am-toc[data-side="start"] .am-outline { inset-inline-end: auto; inset-inline-start: -17px; }
-  .am-tree-cols { grid-template-columns: minmax(0, 1fr); }
-  /* Tables and diagrams keep their size: the wrapper scrolls horizontally when they overflow. A cell is never narrower than about
-     two short words, so a phone does not stack them one per line. On wider screens the sheet layout (src/runtime/layout-dom.js)
-     gives a table panel the width its columns read well at. */
-  .am-md th, .am-md td { min-width: 8em; }
-  .am-diagram svg { max-width: none; }
-  .am-lightbox-header { top: 8px; left: 12px; right: 12px; }
-  .am-lightbox-stage { top: 46px; bottom: 12px; left: 12px; right: 12px; border-radius: max(var(--radius), 10px); }
-}
-/* ── Export menu ─────────────────────────────
-   A native popover (src/render.js exportMenu): the top layer keeps it clear of the toolbar's sideways scroll box on a phone. It stays
-   hidden unless open; a browser without popovers gets the .is-open class from src/runtime/export-menu.js instead, and the runtime sets
-   top and left so the menu sits under the button. */
-.am-export { display: none; }
-.am-export:is(:popover-open, .is-open) {
-  display: flex; flex-direction: column; position: fixed; inset: 52px auto auto auto; margin: 0; z-index: 11;
-  width: max-content; min-width: 200px; max-width: calc(100vw - 16px); padding: 4px; overflow-y: auto;
-  color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,.25);
-}
-.am-export-item {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 8px 10px; text-align: start;
-  font: var(--am-fs-text)/1.3 var(--font-sans); color: var(--ink); background: transparent; border: 0; border-radius: var(--radius); cursor: pointer;
-}
-.am-export-item:hover, .am-export-item:focus-visible { background: var(--fill); }
-.am-export-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.am-export-item[aria-disabled="true"] { cursor: default; }
-.am-export-item[aria-disabled="true"] > span { color: var(--ink-3); }
-.am-export-item[aria-disabled="true"]:hover { background: transparent; }
-.am-export-note { font-size: var(--am-fs-small); color: var(--ink-2); white-space: normal; }
-.am-export-note:empty { display: none; }
-/* Read by screen readers, not drawn (the Export status, src/runtime/export-menu.js). */
-.am-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.am-colophon { margin: 0 0 8px; font: var(--am-fs-label) var(--font-mono); color: var(--ink-3); }
-.am-colophon a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-
-@media print {
-  .am-toolbar, .am-diagram-expand, .am-lightbox, .am-code-copy, .am-toc, .am-comment-btn, .am-comment, .am-reply, .am-reply-bar { display: none !important; }
-  .am-btn--export, .am-export { display: none !important; }
-  .am-bar-fit .am-head::before { display: none; }
-  body { background: var(--paper); }
-  .am-panel { break-inside: avoid; box-shadow: none; }
-  /* Paper does not scroll: a diagram shrinks to the page again (also below the phone breakpoint, whose rule lifts max-width), and nothing fades. */
-  .am-diagram > svg { min-width: 0 !important; max-width: 100% !important; }
-  .am-more-left, .am-more-right { mask-image: none !important; }
-}
-/* Printed on paper narrower than three columns, the two-column grid left a hole beside every panel next to a full-width one
-   (a wide table, a wide diagram): one panel per row instead. */
-@media print and (max-width: 1100px) {
-  .am-grid { grid-template-columns: minmax(0, 1fr); }
-  .am-grid > .am-panel { grid-column: auto !important; }
-}
-.am-panel--bare { border: 0; background: transparent; box-shadow: none; }
-.am-panel--bare > .am-panel-body { padding: 0; }
-.am-panel--bare .am-kv { background: var(--paper); }
-
-/* Remark mode: block marks with a note, collected into the Reply copy (src/runtime/remark.js). Each kind borrows a status colour of
-   the theme, so a mark reads in light and dark mode on every theme. */
-.am-btn--remark.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.am-btn--remark-clear { color: var(--err); }
-.am-btn--remark-clear.is-armed { background: var(--err-bg); border-color: var(--err); }
-.am-remark-hover { outline: 1px dashed var(--ink-3); outline-offset: 2px; cursor: pointer; }
-[data-am-pick]:focus { outline: none; }
-[data-am-pick]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-:is(.am-mark, .am-remark-kind)[data-kind="suggestion"] { --mark: var(--warn); --mark-bg: var(--warn-bg); }
-:is(.am-mark, .am-remark-kind)[data-kind="keep"] { --mark: var(--ok); --mark-bg: var(--ok-bg); }
-:is(.am-mark, .am-remark-kind)[data-kind="question"] { --mark: var(--accent); --mark-bg: var(--accent-bg); }
-:is(.am-mark, .am-remark-kind)[data-kind="concern"] { --mark: var(--err); --mark-bg: var(--err-bg); }
-.am-mark { border-inline-start: 3px solid var(--mark); padding-inline-start: 10px; background: var(--mark-bg); border-radius: 1px; }
-/* The note chip sits inside the marked block (a table takes it as its caption, a list item puts it before its sub-list), so lists and
-   grids keep their children. */
-.am-mark-note {
-  display: block; margin-block-start: 4px; font: var(--am-fs-small)/1.5 var(--font-sans); letter-spacing: normal; text-transform: none;
-  color: var(--ink-2); white-space: pre-wrap; caption-side: bottom; text-align: start;
-}
-.am-mark-note b { color: var(--ink); font-weight: 600; }
-caption.am-mark-note { display: table-caption; }
-/* Table rows have their own backgrounds, so a tint on the table would show on every other row only: the bar marks a table. */
-table.am-mark { background: none; }
-.am-remark-pop {
-  position: absolute; z-index: 40; width: min(264px, calc(100vw - 16px)); padding: 8px; display: grid; gap: 6px;
-  color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
-}
-.am-remark-pop[hidden] { display: none; }
-.am-remark-kinds { display: flex; gap: 6px; flex-wrap: wrap; }
-.am-remark-kind { font: 16px/1.25 var(--font-sans); color: var(--ink-2); background: var(--paper); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
-.am-remark-kind:hover { border-color: var(--ink-3); }
-.am-remark-kind[aria-pressed="true"] { color: var(--ink); border-color: var(--mark); background: var(--mark-bg); }
-.am-remark-kind:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.am-remark-pop textarea { font: var(--am-fs-text)/1.5 var(--font-sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 6px 8px; resize: vertical; }
-.am-remark-actions { display: flex; gap: 6px; }
-.am-remark-actions .am-btn:disabled { opacity: .5; cursor: default; }
-.am-remark-need { align-self: center; color: var(--ink-3); font-size: var(--am-fs-small); }
-.am-remark-kind::before { content: attr(data-n); margin-inline-end: 5px; color: var(--ink-3); font-family: var(--font-mono); font-size: var(--am-fs-label); }
-@media print { .am-remark-pop { display: none !important; } }
-
-
-/* New-version button and popover (src/render.js adds this file only to a page that has the button). The popover sits under the
-   toolbar and stays hidden unless open, so a browser without native popovers never shows it. */
-.am-btn--update { color: var(--ok); border-color: var(--ok); white-space: nowrap; }
-.am-update { display: none; }
-.am-update:popover-open {
-  display: block; position: fixed; inset-block: 52px auto; inset-inline: auto 12px; margin: 0; width: min(380px, calc(100vw - 24px));
-  padding: 14px 16px; font-size: var(--am-fs-text); color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,.25);
-}
-.am-update p { margin: 0 0 8px; }
-.am-update-title { font-weight: 600; color: var(--ok); }
-.am-update-label { color: var(--ink-2); font-size: var(--am-fs-small); }
-.am-update-notes { margin: 0 0 12px; padding-inline-start: 18px; }
-.am-update-notes li { margin: 2px 0; }
-.am-update-notes code { font-size: var(--am-fs-small); }
-.am-update-row { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
-.am-update-row > :first-child {
-  flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: var(--am-fs-small); padding: 6px 8px;
-  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
-}
-.am-update a { color: var(--accent); font-size: var(--am-fs-small); }
-/* A phone has no room for the words: the button keeps only its dot, and its aria-label still names the version. */
-@media (max-width: 760px) {
-  .am-btn--update .am-update-text { display: none; }
-}
-@media print {
-  .am-update { display: none !important; }
-}
-
-
-html[data-theme="paper"] .am-frame { border: 1px solid var(--line); padding: 30px; }
-html[data-theme="paper"] .am-frame::before {
-  content: ""; position: absolute; inset: 18px; border: 1px solid var(--line); pointer-events: none;
-}
-html[data-theme="paper"] .am-ruler {
-  display: flex; position: absolute; font: var(--am-fs-tick)/1 var(--font-mono); color: var(--ink-3);
-}
-@media (max-width: 760px) {
-  html[data-theme="paper"] .am-frame { padding: 0; border: 0; }
-  html[data-theme="paper"] .am-frame::before, html[data-theme="paper"] .am-ruler { display: none; }
-}
-
-html[data-theme="shadcn"] .am-panel-id { border-radius: 6px; min-width: 24px; height: 24px; margin: 9px 0 9px 14px; font-size: var(--am-fs-small); }
-html[data-theme="shadcn"] .am-panel-head { border-bottom-width: 1px; }
-html[data-theme="shadcn"] .am-kv { border-color: var(--line); border-radius: var(--radius); overflow: hidden; }
-
-html[data-theme="paper"]:lang(zh-Hant)[data-mode], html[data-theme="paper"]:lang(zh-TW)[data-mode], html[data-theme="paper"]:lang(zh-HK)[data-mode], html[data-theme="paper"]:lang(zh-MO)[data-mode] { --font-serif: "Iowan Old Style", Palatino, Georgia, "Songti TC", "PMingLiU", "MingLiU", "Noto Serif CJK TC", "Noto Serif TC", "Source Han Serif TC", "Songti SC", serif; }
-html[data-theme="paper"]:lang(ja)[data-mode] { --font-serif: "Iowan Old Style", Palatino, Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", "Songti SC", serif; }
-html[data-theme="paper"]:lang(he)[data-mode] { --font-serif: "Iowan Old Style", Palatino, Georgia, "Noto Serif Hebrew", "Frank Ruehl CLM", David, "Times New Roman", serif; }
-html[data-theme="paper"] .am-head h1, html[data-theme="paper"] .am-panel-head h2, html[data-theme="paper"] .am-md, html[data-theme="paper"] .am-intro, html[data-theme="paper"] .am-callout { font-family: var(--font-serif); }
-html[data-theme="paper"] .am-head h1 { font-weight: 600; letter-spacing: 0; }
-html[data-theme="paper"] .am-md p, html[data-theme="paper"] .am-md li, html[data-theme="paper"] .am-md blockquote, html[data-theme="paper"] .am-intro { font-size: var(--am-fs-lead); line-height: 1.75; }
-html[data-theme="paper"] .am-md p { margin-bottom: 12px; }
-html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
-</style>
-</head>
-<body>
-<main class="am-sheet">
-<header class="am-head"><h1>數 B｜先找能拿回的分數</h1><div class="am-intro am-md"><div class="am-callout am-callout--info" role="note"><div class="am-callout-title">8 分鐘，8 題。做完只補一個地方。</div><div class="am-callout-body am-md"><p>準備紙筆，不用計算機。卡住就跳過，猜的請標記。這是自編起點短測，不是模考，不用答對題數推算均標。</p>
-</div></div></div></header>
-<div class="am-frame">
-<div class="am-ruler am-ruler--top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="am-ruler am-ruler--right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
-<div class="am-grid" style="--cols: 1">
-<section class="am-panel" id="panel-A">
-<header class="am-panel-head"><span class="am-panel-id">A</span><h2>先自己做</h2></header>
-<div class="am-panel-body"><div class="am-md"><p>每題選一個答案。時間到會提醒，不會自動交卷。交卷前可以回頭改。</p>
-<p>請以瀏覽器開啟並啟用 JavaScript。</p>
-</div></div>
-</section>
-<section class="am-panel" id="panel-B">
-<header class="am-panel-head"><span class="am-panel-id">B</span><h2>交卷再補一題</h2></header>
-<div class="am-panel-body"><div class="am-md"><p>交卷後顯示。</p>
-</div></div>
-</section>
-<section class="am-panel" id="panel-C">
-<header class="am-panel-head"><span class="am-panel-id">C</span><h2>這份短測量什麼？</h2></header>
-<div class="am-panel-body"><div class="am-md"><p>抽查 10 年級必修與 11 年級數學 B 類的入門技能，不能代表全範圍。正式數 B 在 2027 年 1 月 24 日 09:20 至 11:00，考試時間 100 分鐘。</p>
-<p>題目均為自編。可往上銜接 115 學測第 1 題（誤差）、第 3 題（矩陣）、第 5 題（遞迴）、第 7 題（條件機率）。短測只取基礎步驟，難度與配分不比照原卷。</p>
-<p>大考中心（查來源才需網路）：<a target="_blank" rel="noopener" href="https://www.ceec.edu.tw/files/file_pool/1/0q215601929252011195/116%e5%ad%b8%e5%b9%b4%e5%ba%a6%e7%b0%a1%e7%ab%a0.pdf">116 簡章</a> · <a target="_blank" rel="noopener" href="https://www.ceec.edu.tw/files/file_pool/1/0J305554315607771580/111%E5%AD%B8%E5%B9%B4%E5%BA%A6%E8%B5%B7%E9%81%A9%E7%94%A8%E5%AD%B8%E6%B8%AC%E6%95%B8%E5%AD%B8%E8%80%83%E7%A7%91%E8%80%83%E8%A9%A6%E8%AA%AA%E6%98%8E%28%E5%AE%9A%E7%A8%BF%29-1101.pdf">數學考試說明，頁 16 起</a> · <a target="_blank" rel="noopener" href="https://www.ceec.edu.tw/files/file_pool/1/0q054533256912682493/04-115%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%a9%a6%e5%8d%b7.pdf">115 數 B 試卷</a> · <a target="_blank" rel="noopener" href="https://www.ceec.edu.tw/files/file_pool/1/0q040592403413040721/04-115%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e7%ad%94%e6%a1%88.pdf">選擇題答案</a></p>
-<p>不填姓名。作答留在這個分頁，重新整理就重來。離開前，請先複製結果。</p>
-</div></div>
-</section>
-</div>
-</div>
-</main><script>'use strict';
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8f4"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hmRxfhsx58EUj725Wy0GiS/uLsf4UWd6gvJyoD6kXbw='; style-src 'unsafe-inline'; img-src data:; base-uri 'none';form-action 'none'"><title>數 B 練習室｜116 學測自學</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#152d41;font:17px/1.7 system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}button,select,input,textarea{font:inherit;color:inherit;border-radius:13px;min-height:46px;border:1px solid #cbd7d9;background:white;padding:9px 15px;max-width:100%}button,select,summary{cursor:pointer;font-weight:650}button:hover,a:hover{filter:brightness(.95)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #f3a735;outline-offset:3px}a{color:#096560;text-underline-offset:4px;font-weight:650}p,h1,h2,h3{margin:0}p+p{margin-top:8px}h1,h2,h3{line-height:1.42;letter-spacing:.01em}h1{font-size:clamp(25px,4.6vw,36px)}h2{font-size:22px}h3{font-size:18px}small,.small,footer{color:#526677;font-size:14px;line-height:1.65}header,main,footer,nav,#notice{width:min(940px,93%);margin:auto}header,.between,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.between{justify-content:space-between}header{padding:22px 0 15px}.brand{font-size:20px;letter-spacing:.05em;font-weight:850;display:flex;align-items:center;gap:10px}.logo{background:#143c44;color:#efffa6;border-radius:12px;display:inline-grid;place-items:center;width:38px;height:38px;font:italic 900 25px Georgia}nav{gap:4px;background:#e7ece7;border-radius:16px;padding:5px;margin-bottom:20px}nav button{flex:1;background:none;border:0;padding:6px 2px;color:#526677;font-size:16px}nav button[aria-current]{background:white;color:#125f59;box-shadow:0 2px 5px #1532460d}main:focus{outline:none}main{outline:0;display:grid;gap:16px}main>*{min-width:0}.card,.hero,details.box{border-radius:22px;padding:clamp(17px,3.6vw,32px);background:white;border:1px solid #dde5e2;box-shadow:0 4px 15px #26443f05;min-width:0}.card,.stack,.hero{display:flex;flex-direction:column;align-items:stretch;gap:15px}.hero{background:#123e46;color:white;position:relative;overflow:hidden;isolation:isolate;padding:clamp(21px,4vw,38px);border:0;gap:18px}.hero p{color:#d9eae9;max-width:580px}.hero .eyebrow{color:#d3f99d}.hero>div:first-child{max-width:70%}.hero svg{position:absolute;right:1%;width:26%;height:auto;top:5%;z-index:-1}.hero button{background:transparent;border-color:#719a98;color:white}.hero button.main{background:#e0fb98;color:#113938;border:1px solid #e0fb98}.eyebrow{letter-spacing:.075em;font-weight:800;font-size:14px;color:#0c6e63}.eyebrow+h1{margin-top:7px}.main{background:#086b60;color:white;border-color:#086b60}.ghost{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;color:#365564}.row>*{flex:0 1 auto}.row button{min-width:46px}.tag{display:inline-block;background:#e9f3ef;border-radius:7px;font-size:14px;color:#116258;padding:3px 9px;font-weight:700}.gold,.warn{color:#794712;background:#fff1d8}.note,.warn,.good,.ex{padding:14px 16px;border-radius:14px;line-height:1.7}.note,.ex{background:#f1f5f8}.good{background:#e3f6ee;color:#115446}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{background:#eff4f1;border-radius:15px;padding:14px}.metric b{display:block;font-size:27px;line-height:1.2}.metric small{font-size:14px}.list{display:grid;gap:9px}.list button,.answer{text-align:left;padding:13px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}.answer{justify-content:flex-start;font-size:18px}.answer b{background:#eff3f4;border-radius:10px;text-align:center;min-width:34px;font:700 16px/34px system-ui;color:#385661}button[aria-pressed=true],.picked{background:#e1f5ee;color:#10544d;box-shadow:inset 0 0 0 2px #157669;border-color:#157669}button[aria-pressed=true] b{background:#0e6e60;color:white}.question{font-size:clamp(19px,3vw,23px);line-height:1.65;font-weight:650;white-space:pre-line}label{display:flex;align-items:center;gap:10px;cursor:pointer}input[type=checkbox]{width:21px;height:21px;accent-color:#087165;min-height:21px;flex-shrink:0}input[type=file]{font-size:14px;width:100%}input[type=range]{width:100%;accent-color:#0b7369;padding:0}.clock{font-variant-numeric:tabular-nums;color:#9c5208;font-weight:750}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{padding:9px 6px;text-align:center;border:1px solid #d8e1df}th{background:#edf4f1}summary{padding:8px 0;min-height:44px}details[open]>summary{margin-bottom:10px}details.box{padding:12px 18px}details p{margin:6px 0 12px}details h2{margin-top:18px;font-size:19px}progress{accent-color:#0d7869;width:100%;height:10px}footer{padding:20px 0 42px}.thin{width:min(100%,710px);margin:auto}.line{padding:12px 0;border-bottom:1px solid #e0e7e5}.line:last-child{border:0}.count{font-weight:750;font-size:15px;color:#48606b}.pill{font-size:14px;white-space:nowrap}#notice:not(:empty){padding:10px;margin-bottom:12px;border-radius:10px;background:#ffebc4}#guide table td{text-align:left}.map{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}.map button{font-size:15px;padding:6px}.answers{display:grid;gap:9px}.formula{font-weight:700;font-size:18px;letter-spacing:.02em}svg{max-width:100%;height:auto}.paperinput{letter-spacing:.17em;width:11em}.row a{padding:7px 0}.sub{font-size:15px;color:#41636c}dialog{width:min(90%,440px);padding:22px;color:inherit;border:0;border-radius:18px}dialog::backdrop{background:#01212688}dialog p{margin:12px 0 20px}button:disabled{opacity:.5;cursor:default}@media(max-width:690px){.grid{grid-template-columns:1fr}header{padding:15px 0 12px}nav{margin-bottom:14px}main{gap:12px}.hero{gap:15px}.hero>div:first-child{max-width:78%}.hero svg{width:23%;top:10%}.metric{padding:10px}.metric small{font-size:13px}.row{gap:8px}.row button{padding:9px 12px}table{font-size:15px}}@media(max-width:390px){body{font-size:16px}.hero>div:first-child{max-width:100%}.hero svg{display:none}.brand{font-size:17px}header small{font-size:12px}.grid3{gap:6px}.metric{padding:9px 6px}nav button{font-size:15px}.list button{padding:11px}.pill{font-size:13px}}
+</style></head><body><header><div class="brand"><span class="logo">B</span>數 B 練習室</div><small>116 學測 · 1/24 09:20</small></header><nav aria-label="主選單"></nav><div id="notice" role="status"></div><main tabindex="-1"><noscript>請用 Chrome 開啟並允許 JavaScript，才能在手機上做題。</noscript></main><footer><div id="storage"></div>自編練習不換算級分，也不保證均標。請以大考中心公告為準。</footer><template id="guide"><h2>已做過舊版？</h2><p>選「接續舊短測」，勾記要補的題號。沒有紀錄就選想先練的主題，或重新做八題。舊版沒有保存作答，新版不能自動讀回。請勿把自己的答案貼在公開網站。</p>
+<h2>卡住時怎麼辦？</h2><p>不確定先勾猜答，再點答案。選錯先看線索，再試一次。還不會就依序看提示、看解法。下一題會換數字或換問法，不必硬背選項。</p>
+<h2>何時換單元？</h2><div class="am-table-wrap"><table>
+<thead>
+<tr>
+<th>這一題怎麼做出來</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一次自己答對</td>
+<td>換單元，隔天再驗一次</td>
+</tr>
+<tr>
+<td>選錯、猜對、提示後答對或看解答</td>
+<td>補基本步驟，再換題</td>
+</tr>
+<tr>
+<td>沒答</td>
+<td>保留待確認，不當作錯題</td>
+</tr>
+<tr>
+<td>隔天也獨立答對</td>
+<td>拉長間隔，混在其他題裡複習</td>
+</tr>
+</tbody></table></div>
+<h2>存在哪裡？</h2><p>只存在這個瀏覽器。無痕模式、清除網站資料、換裝置或改開下載檔都可能看不到舊進度。若要換手機，先在「進度」備份，再到新手機匯入。備份只留給自己。</p>
+</template><template id="mount"><svg aria-hidden="true" viewBox="0 0 210 132" fill="none"><path d="M6 121H50V94H94V67H138V40H194" stroke="#73b5ad" stroke-width="2"/><path d="M9 96Q85 96 155 20" stroke="#ddfa9a" stroke-width="2" stroke-dasharray="4 6"/><circle cx="62" cy="83" r="8" fill="#ffb271"/><circle cx="107" cy="61" r="6" fill="#dafa9c"/><path d="M155 40V4L189 13L155 23" fill="#ddfa9a" stroke="#ddfa9a" stroke-width="3"/><path d="M39 26v18m-9-9h18" stroke="#5d9999" stroke-width="2"/></svg></template><dialog><h2></h2><p></p><div class="row"></div></dialog><script>'use strict';
 const items=[
 ['誤差與端點','一包米標示 200 克。實際重量與標示相差「不到 2%」，下列哪個重量合格？',['196 克','203 克','204 克'],1,['196 剛好少 4 克。不到，能不能剛好等於？','','204 剛好多 4 克。若寫「不超過」才含邊界。'],'200 × 0.02 = 4。差要小於 4 克，所以要大於 196 且小於 204。','標示 100 克，誤差不到 3%，哪包合格？',['97 克','103 克','98 克'],2,'差必須小於 3 克，只有 98 相差 2 克。'],
 ['代入負數','若 f(x) = x² − 3x，則 f(−2) 是多少？',['−2','2','10'],2,['檢查 −3 乘負數後的正負號。','負數代入平方要加括號，兩個負數相乘為正。',''],'(−2)² − 3 × (−2) = 4 + 6 = 10。','g(x) = x² − 2x，g(−3) 是多少？',['15','3','−3'],0,'(−3)² − 2 × (−3) = 9 + 6 = 15。'],
@@ -1099,26 +37,207 @@ const items=[
 ['遞迴與讀題','第一天存 10 元。之後每天存的金額都是前一天的 2 倍。第三天「當天」存了幾元？',['40','70','80'],0,['','70 是三天合計。圈出「當天」。','從第一天到第三天，只經過兩次翻倍。'],'每天分別存 10、20、40 元。第三天只看第 3 個數。','第一天存 5 元，之後每天存前一天的 3 倍。第三天當天存多少？',['65 元','45 元','135 元'],1,'依序是 5、15、45 元。只取第三天。'],
 ['空間坐標','點 P(3, −4, 12) 到 xy 平面的最短距離是多少？',['5','12','13'],1,['5 是點到 z 軸的距離。題目問平面，不是軸。','','13 是點到原點的距離。不必回到原點。'],'往 xy 平面直直走，只動 z。從 12 到 0，要走 12 單位。','點 Q(−6, 2, 9) 到 yz 平面的最短距離是多少？',['2','9','6'],2,'在 yz 平面上 x = 0，所以距離是 |−6| = 6。'],
 ['矩陣乘法','矩陣 A 的第一列（橫排）是 [2, 3]，第二列是 [1, 4]。把 A 乘上由上到下為 5、2 的直行向量，結果最上面那個數是多少？',['16','13','12'],0,['','13 用的是第二列。最上面對應第一列。','請橫讀第一列 [2, 3]，不要直讀第一行 [2, 1]。'],'上面那格用第一橫排，對應相乘再相加：2 × 5 + 3 × 2 = 16。','第一橫排改為 [3, 1]，直行向量由上到下為 4、2，最上面的數是？',['12','14','20'],1,'3 × 4 + 1 × 2 = 14。']];
-const $=q=>document.querySelector(q),A=$('#panel-A .am-md'), B=$('#panel-B .am-md');
-function add(p,tag,t='',cls=''){const e=document.createElement(tag);e.textContent=t;e.className=cls;p.append(e);return e}
-function line(p,t){return add(p,'p',t)}
-function btn(p,t,fn,on=false){const b=add(p,'button',t,'am-btn'+(on?' am-btn--reply':''));b.onclick=fn;p.append(' ');return b}
-function focusOn(e){e.tabIndex=-1;e.focus({preventScroll:true});e.scrollIntoView({block:'start'})}
-A.lastElementChild.remove();B.replaceChildren();line(B,'交卷後會把「選錯」、「猜對」和「未答」分開。先練一個地方就好。');
-const state=items.map(()=>({ans:-1,guess:false})),letters='ABC';let i=0,start,timer,clock,done=false;
-const box=add(A,'div');btn(box,'開始 8 分鐘',()=>{start=Date.now();timer=setInterval(tick,500);render()},true);
-function secs(){return Math.max(0,Math.floor((Date.now()-start)/1000))}
-function stamp(n){return Math.floor(n/60)+' 分 '+(n%60)+' 秒'}
-function tick(){if(!done&&clock)clock.textContent=secs()>=480?'時間到，建議交卷。':'還有 '+stamp(480-secs())}
-function render(){box.replaceChildren();clock=add(box,'small');tick();const n=state.filter(r=>r.ans!==-1).length;
-if(i===8){line(box,`已答 ${n} 題。未答不記錯。點題號可修改。`);state.forEach((r,k)=>btn(line(box,''),`第 ${k+1} 題　${r.ans<0?'未答':letters[r.ans]+(r.guess?'（猜）':'')}`,()=>{i=k;render()}));if(n)btn(box,'確定交卷',finish,true);else line(box,'至少答一題才能交卷。');focusOn(box);return}
-const q=items[i],r=state[i];add(line(box,''),'strong',`第 ${i+1} / 8 題　·　已選 ${n} 題`);line(box,q[1]);q[2].forEach((v,j)=>{const hit=r.ans===j;let b=btn(line(box,''),(hit?'✓ ':'')+letters[j]+'　'+v,()=>{r.ans=j;render()},hit);b.setAttribute('aria-pressed',hit)});
-if(r.ans!==-1){const lab=add(line(box,''),'label');let c=add(lab,'input');c.type='checkbox';c.checked=r.guess;c.onchange=()=>r.guess=c.checked;lab.append(' 這題是猜的');btn(line(box,''),'清除本題選擇',()=>{r.ans=-1;r.guess=false;render()})}
-const row=line(box,'');if(i)btn(row,'上一題',()=>{i--;render()});btn(row,i===7?'檢查答案卡':r.ans<0?'先跳過':'下一題',()=>{i++;render()},true);if(i<7)btn(line(box,''),'提前交卷／檢查',()=>{i=8;render()});focusOn(box)}
-function finish(){if(done)return;done=true;clearInterval(timer);const elapsed=stamp(secs());A.replaceChildren();B.replaceChildren();let groups=[[],[],[],[]];state.forEach((r,k)=>groups[r.ans<0?3:r.ans!==items[k][3]?1:r.guess?2:0].push(k));const info=groups.map((g,j)=>['自行答對','選錯','猜對','未答'][j]+'：'+(g.map(k=>k+1).join('、')||'無')).join('；');line(A,elapsed+'｜'+info);const sequence=[...groups[1],...groups[2],...groups[3]], k=sequence[0]??4,q=items[k],r=state[k];
-add(line(B,''),'strong',sequence.length?`先補第 ${k+1} 題｜${q[0]}`:'這 8 題都自行答對。下一步改做限時歷屆題，不必重讀基礎。');
-if(sequence.length){line(B,'先看選錯，再看猜對，最後才是沒做的題目。這不是弱點排名。');if(r.ans<0)line(B,'這題沒作答，先試下面的新題，不算答錯。');else{line(B,q[1]);line(B,'你選了 '+q[2][r.ans]+'。'+(q[4][r.ans]||'用這個方法檢查你的猜測：'));line(B,q[5])}}
-const extra=add(B,'div');const log=add(A,'div');line(log,'把這段複製回聊天，讓教練排下一次練習。');const text=line(log,''),status=line(log,'');function update(tag){text.textContent='數B 116 起點 v1｜'+elapsed+'｜'+state.map((a,j)=>(j+1)+(a.ans<0?'空':letters[a.ans]+(a.guess?'猜':''))).join(' ')+'｜'+info+'｜第'+(k+1)+'題變式：'+tag;status.textContent=''}update('未作答');btn(log,'複製結果',async()=>{try{await navigator.clipboard.writeText(text.textContent);status.textContent='已複製，貼回聊天即可。'}catch{const range=new Range();range.selectNodeContents(text);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='已選取文字，請用系統的「複製」。'}});
-function retry(){extra.replaceChildren();add(line(extra,''),'strong',sequence.length?'換一題確認':'選做｜換一題確認');line(extra,q[6]);const opts=add(extra,'div'),feedback=line(extra,''),hints=add(extra,'div');let errors=0,h=0;const hint=btn(hints,'提示 1 / 2',()=>{line(hints,h===0?['先把百分比換成公克。','把負數連同括號放進每個 x。','先看水量變多或變少，再數經過幾分鐘。','先把平均分數換回總分。','先找出有資格被抽到的人。','從第一天走到第三天要乘幾次？','找出平面名字裡沒出現的坐標。','只拿第一橫排來算。'][k]:['比較每包和 100 的差，恰好差 3 不行。','算 (−3)² − 2 × (−3)。','算 (11 − 20) ÷ (4 − 1)。','算 80 × 3 − (75 + 81)。','8 人裡面有 5 人符合。','從 5 開始，連乘兩次 3。','只改動 x，從 −6 回到 0。','算 3 × 4 + 1 × 2。'][k]);h++;hint.textContent='提示 2 / 2';if(h===2)hint.remove();update('已看提示，尚未答對')});function end(msg){feedback.textContent=msg+'｜'+q[9];hints.remove();opts.remove();update(msg)}btn(hints,'看解答',()=>end('看解答完成'));q[7].forEach((a,j)=>btn(opts,a,()=>{if(j===q[8])end(h?'提示後答對':errors?'再試後答對':'首次獨立答對');else{errors++;feedback.textContent='再想想：'+[['剛好少 3 克不符合。','剛好多 3 克不符合。',''],['','負負相乘會加回來。','平方時也要把負號包進括號。'],['這是總變化，還沒除以時間。','','水量正在減少。'],['平均不是每次都相同。','先算 75 加 81。',''],['','抽樣範圍已縮小。','這是游泳者占全體的比例。'],['這是三天總和。','','多乘了一次。'],['不需要把 y 改成 0。','不需要把 z 改成 0。',''],['還漏掉第二項。','','每個位置都要先乘再相加。']][k][j];update('尚未答對'+(h?'（提示後）':''))}}))}retry();
-const rev=add(B,'details');add(rev,'summary','展開原題解法（8 題）');items.forEach((a,j)=>{const p=add(rev,'details');add(p,'summary',`${j+1} · ${a[0]}｜${state[j].ans<0?'未答':state[j].ans===a[3]?'正確':'再練'}`);line(p,a[1]);line(p,`答案 ${letters[a[3]]}｜${a[2][a[3]]}。${a[5]}`)});btn(A,'看補練題',()=>focusOn(B),true);btn(B,'回到作答結果',()=>focusOn(A));focusOn(A)}
+const urls={"111": ["https://www.ceec.edu.tw/files/file_pool/1/0m053362985668390981/04-111%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%a9%a6%e5%8d%b7.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0m053363176747148935/04-111%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e9%81%b8%e6%93%87%28%e5%a1%ab%29%e9%a1%8c%e7%ad%94%e6%a1%88.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0m053363287381026953/04-111%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e9%9d%9e%e9%81%b8%e6%93%87%e9%a1%8c%e8%a9%95%e5%88%86%e5%8e%9f%e5%89%87.pdf"], "112": ["https://www.ceec.edu.tw/files/file_pool/1/0n045357250979165004/04-112%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%a9%a6%e5%8d%b7.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0n045357541158913049/04-112%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e9%81%b8%e6%93%87%28%e5%a1%ab%29%e9%a1%8c%e7%ad%94%e6%a1%88.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0n049420845063802563/05-112%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e9%9d%9e%e9%81%b8%e6%93%87%e9%a1%8c%e5%8f%83%e8%80%83%e7%ad%94%e6%a1%88%e8%88%87%e8%a9%95%e5%88%86%e5%8e%9f%e5%89%87.pdf"], "113": ["https://www.ceec.edu.tw/files/file_pool/1/0o051423705511545740/04-113%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%a9%a6%e9%a1%8c%e5%ae%9a%e7%a8%bf.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0o051424006334262722/04-113%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e7%ad%94%e6%a1%88.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0o051424166979130740/05-113%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%80%83%e7%a7%91%e9%9d%9e%e9%81%b8%e6%93%87%e9%a1%8c%e5%8f%83%e8%80%83%e7%ad%94%e6%a1%88%e8%88%87%e8%a9%95%e5%88%86%e5%8e%9f%e5%89%87.pdf"], "114": ["https://www.ceec.edu.tw/files/file_pool/1/0p056503860912551449/04-114%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%a9%a6%e9%a1%8c.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0p051541901400830673/04-114%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e7%ad%94%e6%a1%88.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0p055377000559491425/05-114%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%80%83%e7%a7%91%e9%9d%9e%e9%81%b8%e6%93%87%e9%a1%8c%e5%8f%83%e8%80%83%e7%ad%94%e6%a1%88%e8%88%87%e8%a9%95%e5%88%86%e5%8e%9f%e5%89%87.pdf"], "115": ["https://www.ceec.edu.tw/files/file_pool/1/0q054533256912682493/04-115%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%a9%a6%e5%8d%b7.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0q040592403413040721/04-115%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e7%ad%94%e6%a1%88.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0q054335782082987960/115%e5%ad%b8%e6%b8%ac%e6%95%b8%e5%ad%b8b%e8%80%83%e7%a7%91%e9%9d%9e%e9%81%b8%e6%93%87%e9%a1%8c%e5%8f%83%e8%80%83%e7%ad%94%e6%a1%88%e8%88%87%e8%a9%95%e5%88%86%e5%8e%9f%e5%89%87.pdf"]},refs=["https://www.ceec.edu.tw/files/file_pool/1/0q215601929252011195/116%e5%ad%b8%e5%b9%b4%e5%ba%a6%e7%b0%a1%e7%ab%a0.pdf", "https://www.ceec.edu.tw/files/file_pool/1/0J305554315607771580/111%E5%AD%B8%E5%B9%B4%E5%BA%A6%E8%B5%B7%E9%81%A9%E7%94%A8%E5%AD%B8%E6%B8%AC%E6%95%B8%E5%AD%B8%E8%80%83%E7%A7%91%E8%80%83%E8%A9%A6%E8%AA%AA%E6%98%8E%28%E5%AE%9A%E7%A8%BF%29-1101.pdf"];
+const bank=[];
+function unit(code,name,rule,gen){bank.push({code,name,rule,gen})}
+function Q(text,ans,bad1,bad2,hint,why,w1,w2,table){return {text,ans:String(ans),opts:[ans,bad1,bad2].map(String),hint,why,wrong:['',w1,w2],table}}
+function make(id,n){const u=bank[id],k=n%6+2,j=n%2;return u.gen(k,j,n%3,n)}
+unit('N-10-2','誤差與端點','先把百分比換成實際容許量。「不到」不含邊界，「不超過」包含。',(k,j)=>Q(`一盒標示 ${100*k} 克，允許誤差${j?'不超過':'不到'} 2%。最大合格整數重量是幾克？`,102*k-1+j,102*k-j,98*k+1-j,`先算 ${100*k} × 0.02，再看上限能不能取。`,`2% 是 ${2*k} 克。上界 ${102*k} ${j?'可取':'不能取，整數退一格'}。`,'判斷剛好差 2% 時算不算合格。','你在找最輕的那一盒嗎？題目要最重。'))
+unit('F-10-1','代入與負號','先把負數用括號包住。平方作用在括號裡的整個數。',(k,j)=>Q(`f(x) = x² ${j?'+':'−'} 3x，求 f(−${k})。`,k*k+(j?-3:3)*k,k*k+(j?3:-3)*k,-k*k+(j?-3:3)*k,`第二項是 ${j?'3':'−3'} × (−${k})。`,`(−${k})² = ${k*k}，再加上 ${j?'−':''}${3*k}。`,'再看一次第二項的正負號。','平方後的第一項不會是負數。'))
+unit('G-10-2','斜率與單位','沿同一方向相減，用縱向差除以橫向差。下降的斜率是負的。',(k,j)=>{let v=j?k:-k;return Q('水箱勻速進水或放水。每分鐘水量的變化是多少公升？',v,-v,3*v,'第二筆減第一筆，上下都要照這個順序。',`(${30+3*v} − 30) ÷ (5 − 2) = ${v}。`,'先看水量變多還變少。','這是整段的變化，還要除以分鐘數。',[['時間（分）',2,5],['水量（公升）',30,30+3*v]])})
+unit('D-10-2','平均數還原','平均是把總量平分。反過來，平均 × 筆數就是總量。',(k,j)=>Q(`三次平均 ${70+k} 分。已知前兩次是 70、${70+k} 分，最後一次幾分？`,70+2*k,70+k,70-k,'讓比平均多的分數和少的分數互相抵銷。',`第一筆少 ${k}，第二筆剛好，第三筆要比平均多 ${k} 分。`,'平均不一定等於最後一次。','要補回少的量，別再減一次。'))
+unit('D-11B-2','條件機率','讀「已知、從…當中」，把視線縮到那一群，再數符合的。',k=>Q(`社團 40 人，${k*3} 人騎車，其中 ${k} 人戴眼鏡。從騎車的人中等機率抽一人，戴眼鏡的機率是？`,`${k}/${3*k}`,`${k}/40`,`${3*k}/40`,'分母是有機會被抽到的人數。',`只有 ${3*k} 人會被抽，其中 ${k} 人符合，所以是 1/3。`,'不是全社團都有機會。','這是騎車的人占全社團的比例。'))
+unit('N-10-6','遞迴與加總','先列出每天的量。當天只看一格，累計才相加。',(k,j)=>Q(`第一天存 ${k} 元，此後每天存前一天的兩倍。${j?'前三天一共':'第三天當天'}存多少元？`,(j?7:4)*k,(j?4:7)*k,8*k,'第一天已經有數字了，走到第三天只要翻倍兩次。',`${k} → ${2*k} → ${4*k}。${j?'三格加起來':'只取末格'}。`,j?'這是第三天而已。':'你把前兩天也加進去囉。','這是第四天的量。'))
+unit('G-11B-4','到坐標平面的距離','把 xy 面想成地板。垂直落到地板只有高度歸零。換平面時，找名字缺少的字母。',(k,j,r)=>{let v=[-k,k+2,-k-5],i=[2,0,1][r],p=['xy','yz','xz'][r],end=v.slice();end[i]=0;return Q(`P(${v.join(', ')}) 到 ${p} 平面的最短距離？`,Math.abs(v[i]),Math.abs(v[(i+1)%3]),v[i]<0?v[i]:Math.abs(v[(i+2)%3]),`保留 ${p[0]}、${p[1]}。哪個坐標要變成 0？`,`落點 (${end.join(', ')})。只走 ${'xyz'[i]} 方向，距離 |${v[i]}| = ${Math.abs(v[i])}。`,'這個坐標留在平面裡，不用移動。',v[i]<0?'找對方向了，但距離不帶負號。':'這個坐標不用歸零。',[['坐標','x','y','z'],['出發',...v],['落點',...v.map(()=>'?')]])})
+unit('A-11B-1','矩陣取列','把一橫排當作同一家店的價目表。左邊一列橫讀，右邊一行直讀，配對乘再加。',(k,j)=>{let u=k+1,v=k+3;return Q(`左表乘上直行向量（由上往下為 3、2）。結果${j?'下':'上'}面那格是多少？`,3*(k+2*j)+2*(j?v:u),3*(k+2-2*j)+2*(j?u:v),3*(k+2*j),`先指著第 ${j+1} 橫排，再把左格配 3、右格配 2。`,`${k+2*j}×3 + ${j?v:u}×2 = ${5*k+2+10*j}。`,'這是另一排，先對準要填的格子。','第一個乘積對了，還有第二個。',[['左表','第 1 行','第 2 行'],['上',k,u],['下',k+2,v]])})
+unit('G-11B-1','向量的移動','向量就像走路的指令。向左為負、向右為正；上下另算。',k=>Q(`u = (${k}, 2)，v = (−1, 4)。2u + v 的第一個分量是多少？`,2*k-1,2*k+1,k-1,'只看每對數的第一格。',`2×${k} + (−1) = ${2*k-1}。`,'v 是向左走。','u 要走兩遍。'))
+unit('G-11B-2','內積與垂直','先橫對橫、直對直相乘，再相加。兩個非零向量內積是 0 才垂直。',k=>Q(`向量 (${k}, 1) 和 (2, t) 垂直，t 是多少？`,-2*k,2*k,-k,'兩個乘積必須剛好抵銷。',`${k}×2 + 1×t = 0，所以 t = ${-2*k}。`,'兩項都正就不能抵銷。','第一項還要乘 2。'))
+unit('D-10-3','選人與排列','問「誰先誰後會改答案嗎？」不分職位時，兩人交換算同一組。',(k,j)=>Q(`${k+2} 人中${j?'各選一名隊長、副隊長，不能兼任':'選兩名隊員，不分順序'}。有幾種？`,(k+2)*(k+1)/(j?1:2),(k+2)*(k+1)/(j?2:1),(k+2)**2,`第一個人有 ${k+2} 種，第二個人剩 ${k+1} 種。`,`${k+2}×${k+1}${j?'':'÷2'}。${j?'交換職位算不同。':'每對人被數了兩次。'}`,'試著讓兩人對調，算不算另一種？','兩次不能選同一人。'))
+unit('D-10-4','期望值與淨利','假想玩很多回，把每種獎金乘機率加總，最後扣每次都付的費用。',k=>Q(`摸一次付 3 元，1/4 機會領 ${4*k} 元，否則沒獎金。平均每次淨賺幾元？`,k-3,k,4*k-3,'平均四次中一次，但四次都要付費。',`${4*k}×(1/4) − 3 = ${k-3}。`,'這是平均獎金，還沒付費。','這是中獎那一次，不是平均。'))
+unit('G-10-3','讀圓的標準式','(x−a)² + (y−b)² = r²，右邊是半徑的平方。',(k,j)=>Q(`圓 (x−${k})² + (y+${k+1})² = ${(k+2)**2} 的${j?'圓心 y 坐標':'半徑'}是多少？`,j?-k-1:k+2,j?k+1:(k+2)**2,k,`讓兩個括號都是 0 可找到圓心，再把 ${(k+2)**2} 開平方。`,`圓心 (${k}, ${-k-1})，半徑 ${k+2}。`,j?'代入後括號要等於 0。':'別把半徑平方直接當半徑。','那是圓心的 x 坐標。'))
+unit('G-10-4','直線切圓','想像直線從圓外推進來。圓心到直線的距離比半徑大、等於、小，分別交於 0、1、2 點。',(k,j,r)=>Q(`圓 x² + y² = ${k*k} 與直線 x = ${k+1-r} 有幾個交點？`,r,(r+1)%3,(r+2)%3,'直線到原點的距離就是固定的 x 值取絕對值。',`距離 ${k+1-r}，半徑 ${k}，所以${['不相交','相切','穿過圓'][r]}。`,'先把右邊開根號，才是半徑。','相切只有一點，穿過才有兩點。'))
+unit('F-10-1','二次函數的頂點','平方最小是 0。看平方前面的正負，決定是山頂或谷底。',(k,j)=>Q(`y = ${j?'−':''}(x−${k})² + ${k+3} 的${j?'最大':'最小'}值是多少？`,k+3,k,-k-3,`令 x = ${k}，平方項就消失。`,`頂點 (${k}, ${k+3})。問的是高度，讀第二格。`,'這是發生的位置，不是函數值。','外面的常數不隨平方項變號。'))
+unit('N-10-3','指數律','相同底數相乘，想成把所有的乘號接起來，指數相加。',k=>Q(`2^${k} × 2^3 = 2^m，求 m。`,k+3,3*k,k-3,'把第二項寫成 2 × 2 × 2，多幾個 2？',`${k} + 3 = ${k+3}。`,'整體再乘方才把指數相乘。','除法才是相減。'))
+unit('N-10-4','常用對數','log 問的是 10 要幾次方才等於裡面的數。小於 1 的正數對應負指數。',(k,j)=>Q(`10 為底，log(${j?'0.'+'0'.repeat(k-1)+'1':'1'+'0'.repeat(k)}) 是多少？`,j?-k:k,j?k:-k,0,'從 1 開始，數小數點要移幾格。',`寫成 10^(${j?-k:k})，答案就是指數。`,'放大用正，縮小用負。','只有 log(1) 才是 0。'))
+unit('F-11B-2','複利成長','每期利息也加入下期的本金。每增 10%，就乘 1.1。',k=>Q(`本金 ${k*100} 元，年複利 10%，兩年後本利和幾元？`,121*k,120*k,110*k,'第二年用第一年結束時的錢再算一次。',`${100*k} → ${110*k} → ${121*k} 元。`,'這只按原本金加了兩次利息。','這只過了一年。'))
+unit('D-11B-1','用紀錄估機率','觀察紀錄給的是估計，不保證下一次發生。分母要含所有試驗。',k=>Q(`實測 20 次，有 ${k} 次延誤。用這批紀錄估計，準時（未延誤）約占百分之幾？`,100-5*k,5*k,20-k,'先算沒延誤的次數，再除以 20 轉成百分比。',`(20 − ${k}) ÷ 20 × 100% = ${100-5*k}%。`,'這是延誤率。','次數還要換成百分比。'))
+unit('D-10-2','標準化','先看離平均有多遠，再問這段差距有幾個標準差。',(k,j)=>Q(`平均 60，標準差 ${k}。分數 ${60+(j?-2:3)*k} 的標準化數值是多少？`,j?-2:3,j?2:-3,(j?-2:3)*k,'標準化 =（原分數 − 平均）÷ 標準差。',`差 ${(j?-2:3)*k} 除以 ${k}。`,'低於平均才是負數。','還要換成幾個標準差。'))
+unit('D-10-2','最適直線','最適直線穿過兩個平均數組成的點，不表示每一筆都在直線上。',k=>Q(`x 平均 ${k}，y 平均 ${k+10}，y 對 x 的最適直線斜率 2。當 x = ${k+1}，預測 y 為多少？`,k+12,k+10,k+11,'從平均點出發，向右一格會向上幾格？',`${k+10} + 2×1 = ${k+12}。`,'從平均點還要再走一步。','斜率不是 1。'))
+unit('G-11B-3','比例與透視','相同角度的光線會形成相似三角形。找同一種邊，兩邊都放大同一倍。',k=>Q(`同一時間、同一水平地面，陽光下直立 2 公尺的桿子影長 3 公尺。另一根直桿影長 ${3*k} 公尺，高幾公尺？`,2*k,3*k,3*k+1,`先算影長從 3 變成 ${3*k} 是幾倍。`,`影長變 ${k} 倍，高也變 ${k} 倍：2×${k}。`,'這是影長，不是桿高。','相似看倍數，不是固定差。'))
+unit('N-11B-1','弧度與弧長','弧度是在問一段弧裝得下幾個半徑。弧長 = 半徑 × 弧度，扇形面積 = 半徑 × 弧長 ÷ 2。',(k,j)=>{let r=k+2;return Q(`半徑 ${r} 公分，圓心角 2 弧度，求${j?'扇形面積（平方公分）':'弧長（公分）'}。`,j?r*r:2*r,j?2*r:r*r,j?2*r*r:r,`先求弧長：${r}×2。`,`弧長 ${2*r}，扇形面積 ${r}×${2*r}÷2 = ${r*r}。`,'確認要找長度還是面積。',j?'面積還要除以 2。':'弧長有兩個半徑那麼長。')})
+unit('F-11B-1','週期與振幅','從最低到最高是兩個振幅。下一次出現相同狀態與變化方向才走完一週。',k=>Q(`摩天輪以正弦模型描述高度，最低 8、最高 ${2*k+8} 公尺。振幅是幾公尺？`,k,2*k,k+8,'從中心線走到最高點，是全高差的一半。',`(${2*k+8} − 8) ÷ 2 = ${k}。`,'全高差是兩倍。','那是中心高度。'))
+unit('G-10-6','直角三角形','從指定銳角看，sin 是對邊除以斜邊，cos 是鄰邊除以斜邊，tan 是對邊除以鄰邊。',(k,j)=>Q(`梯長 ${5*k} 公尺，梯腳離牆 ${3*k} 公尺，靠牆高度 ${4*k} 公尺。梯與水平地面夾角的 ${j?'cos':'sin'} 是？`,j?'3/5':'4/5',j?'4/5':'3/5','4/3','最長的梯子是斜邊。對著底角的是直立的高度。',`${j?3*k:4*k}/${5*k} = ${j?'3/5':'4/5'}。`,'先分清對邊、鄰邊。','這是 tan。'))
+unit('G-10-7','餘弦定理','已知兩邊和夾角，第三邊平方 = 兩邊平方和 − 2 × 兩邊乘積 × 夾角餘弦。',k=>Q(`兩邊長都是 ${k}，夾角 60°，cos 60° = 1/2。第三邊的平方是多少？`,k*k,2*k*k,3*k*k,'先算兩邊平方和，再扣掉修正量。',`2×${k*k} − 2×${k*k}×(1/2) = ${k*k}。`,'這只適用於夾角 90°。','銳角的修正項要扣掉。'))
+unit('A-10-1','根式化簡','在根號裡找完全平方數，開根號再搬出來。',k=>Q(`√${2*k*k} = a√2，a 是多少？`,k,k*k,2*k*k,`根號裡是 ${k*k} × 2。`,`√${k*k} = ${k}，留下 √2。`,'拿出來前要開根號。','這是原本根號裡的整個數。'))
+unit('A-10-2','除法與餘式','除以 x−a 時代入 a，乘上除式的部分會消失，只剩餘式。',k=>Q(`f(x) = x² + 2x + 1 除以 x − ${k}，餘式是多少？`,(k+1)**2,(k-1)**2,k*k,'找能讓除式變 0 的數。',`f(${k}) = (${k}+1)² = ${(k+1)**2}。`,'代入負數不能讓這個除式變 0。','還沒算後兩項。'))
+unit('F-10-3','不等式區間','積為負要一正一負。在兩個根之間試一點，再看端點能不能取。',(k,j)=>Q(`有幾個整數 x 使 (x−1)(x−${k+2}) ${j?'≤':'<'} 0？`,j?k+2:k,j?k:k+2,k+1,'兩根是 1 和 '+(k+2)+'。要不要把兩端也算進去？',`中間從 2 到 ${k+1} 有 ${k} 個。${j?'等號成立再加 2 個。':'兩端不取。'}`,'再看等號。','兩端要一起留或一起去。'))
+unit('F-10-2','三次圖形的中心','把 y = x³ 視為繞原點轉半圈仍重合的圖。平移後中心跟著移動。',(k,j)=>Q(`y = (x−${k})³ + ${k+2} 的對稱中心，${j?'y':'x'} 坐標是多少？`,j?k+2:k,j?k:k+2,-k,`令 x−${k} 為 0，看看 y 是多少。`,`中心是 (${k}, ${k+2})。`,'這是另一個坐標。','括號內減正數代表往右移。'))
+unit('G-10-1','融入｜坐標對稱','照鏡子時，平行鏡子的方向不變，垂直的方向反過來。',(k,j)=>Q(`(${k}, ${k+1}) 對 ${j?'y':'x'} 軸鏡射後是哪一點？`,j?`(−${k}, ${k+1})`:`(${k}, −${k+1})`,j?`(${k}, −${k+1})`:`(−${k}, ${k+1})`,`(−${k}, −${k+1})`,'沿著鏡面那個坐標不用改。',`保留 ${j?'y':'x'}，只把 ${j?'x':'y'} 變號。`,'你換到另一條軸了。','兩個都變號是對原點。'))
+unit('G-10-5','極坐標','從正 x 軸起，正角逆時針。先轉方向，再沿那個方向走指定距離。',(k,j)=>Q(`極坐標 (${k}, ${j?270:180}°) 對應哪個直角坐標？`,j?`(0, −${k})`:`(−${k}, 0)`,j?`(−${k}, 0)`:`(0, −${k})`,j?`(0, ${k})`:`(${k}, 0)`,'每轉 90° 依序朝上、左、下、右。',`轉完面向${j?'下':'左'}，走 ${k}。`,'數一下轉了幾個直角。','方向相反了。'))
+unit('N-10-1','科學記號','把小數點移到第一個非零數字後方。小於 1 的正數配負指數。',k=>Q(`0.${'0'.repeat(k-1)}34 = 3.4 × 10^m，m 是多少？`,-k,k,-k-1,'從 3.4 開始，數小數點往左走幾格。',`往左 ${k} 格，所以指數是 −${k}。`,'正指數會把 3.4 放大。','數移動格數，不是數所有位數。'))
+unit('S-11B-1','球面與緯線','緯線圈的半徑是球半徑乘緯度的餘弦。離赤道越遠，圈越小。',k=>Q(`球半徑 ${2*k}，北緯 60° 的緯線圈半徑是？已知 cos 60° = 1/2。`,k,2*k,4*k,'把緯線圈看成平行赤道的小圓。',`${2*k} × 1/2 = ${k}。`,'這是赤道的半徑。','小圓不可能大過球。'))
+unit('S-11B-2','辨認圓錐截線','想像兩個尖端相接的圓錐向外無限延伸。觀察切面切中幾邊、是否封閉。',(k,j,r)=>{let a=['橢圓','拋物線','雙曲線'];return Q(['切面不經頂點，斜切一側，形成封閉且非圓的曲線。','切面不經頂點，與一條母線平行，只切一側且不封閉。','切面不經頂點，同時切到上下兩側圓錐。','手電筒的光錐投在牆上，邊緣是封閉的長圓形，不是正圓。','一個不經頂點的切面只切單側圓錐，切痕是無界的一支。','把雙圓錐沿平行於軸且不經軸的方向縱切，得到兩支分離曲線。'][k-2]+' 這是哪一種截線？',a[r],a[(r+1)%3],a[(r+2)%3],'先排除形狀不合的：一圈、一支、兩支。','封閉非圓是橢圓，無界一支是拋物線，兩支是雙曲線。',['一圈','一支','兩支'][(r+1)%3]+'才符合這個選項。','請數數看有幾支，是否封閉。')})
+unit('D-10-1','融入｜集合與重疊','兩邊都參加的人會被數兩次，所以加完減一次交集。',k=>Q(`球隊 ${k+6} 人，合唱團 ${k+4} 人，兩邊都參加 ${k} 人。至少參加一項的有幾人？`,k+10,2*k+10,10,'同一人只留一份。',`${k+6} + ${k+4} − ${k} = ${k+10}。`,'重疊的沒有扣掉。','你把兩邊都參加的人全部排除了。'))
+unit('N-10-5','融入｜取近似的誤差','中途先四捨五入，誤差會跟著放大。能保留原式就留到最後。',k=>Q(`以 0.3 近似 1/3，兩者都乘 ${30*k} 後，結果相差多少？`,k,9*k,10*k,'分別算出精確量和近似量，再相減。',`${10*k} − ${9*k} = ${k}。`,'這是近似量，還沒取差。','這是精確量，還沒取差。'))
+unit('N-10-7','融入｜條件與否定','否定一句話時，原條件不成立的情況要全部包含，一個也不能少。',(k,j)=>Q(`「重量${j?'大於':'至少'} ${k} 公克」的否定是？`,j?`≤ ${k}`:`< ${k}`,j?`< ${k}`:`≤ ${k}`,`= ${k}`,'先檢查剛好等於時原句成不成立。',`原句${j?'不含':'包含'}等號，否定就${j?'要含':'不能含'}等號。`,'邊界也要換邊。','還要包含更輕的情況。'))
+
+unit('A-11B-1','反方陣還原','反方陣像倒帶。若 A 把 u 送到 v，A 的反方陣就把 v 送回 u。',k=>Q(`可逆方陣 A 把直行 (由上到下 ${k}, 1) 送到 (0, 1)。A⁻¹ 乘上直行 (0, 1)，最上格為何？`,k,0,1,'在等式兩邊左乘 A⁻¹，A⁻¹A 就是單位方陣。',`回到輸入 (${k}, 1)，上格就是 ${k}。`,'這是輸出的上格，還沒倒回去。','讀的是下面一格嗎？'))
+unit('G-11B-4','空間距離與軸','看作長方體的對角線：三個坐標差各自平方，再加總開根號。',(k,j)=>Q(j?`點 (${3*k}, ${4*k}, 9) 到 z 軸的距離？`:`原點到 (${k}, ${2*k}, ${2*k}) 的距離？`,j?5*k:3*k,j?7*k:5*k,j?25*k*k:9*k*k,j?'最近點的 z 仍為 9，只把 x 和 y 歸零。':'三個方向的平方和是 1 + 4 + 4 倍的第一項平方。',j?`√(${3*k}² + ${4*k}²) = ${5*k}。`:`√(${k}² + ${2*k}² + ${2*k}²) = ${3*k}。`,'不能把三個方向走的路直接相加。','還沒開根號。'))
+unit('G-10-2','點到直線的距離','把坐標代進 ax+by+c，取絕對值，再除以 √(a²+b²)。',k=>Q(`原點到 3x + 4y − ${5*k} = 0 的距離？`,k,5*k,-k,'代入原點，分母是直角三角形 3、4、5 的斜邊長。',`|−${5*k}| ÷ √(9 + 16) = ${k}。`,'分母還沒除。','距離不能為負。'))
+unit('F-11B-2','連續複利與 ln','ln 是以 e 為底的對數。要取出 e 上的指數，先除掉本金再取 ln。',k=>Q(`本金 100 元，t 年後為 100e^(0.1t) 元。達到 ${100*k} 元需幾年？`,`10 ln ${k}`,`0.1 ln ${k}`,`10 ln ${100*k}`,'先把等式兩邊同除以 100。',`0.1t = ln ${k}，所以 t = 10 ln ${k}。`,'最後一步要除以 0.1。','取 ln 前先除以本金。'))
+unit('D-11B-2','獨立事件與反面','至少一次的反面是一次都沒有。獨立時，可把每次沒中的機率相乘。',k=>Q(`甲、乙獨立抽獎，中獎率分別為 1/2 與 1/${k}。至少一人中的機率？`,`${k+1}/${2*k}`,`${k-1}/${2*k}`,`${k+2}/${2*k}`,'兩人都沒中是 (1/2) × (1 − 1/'+k+')。',`1 − ${k-1}/${2*k} = ${k+1}/${2*k}。`,'這是都沒中。','直接相加會重複計入兩人都中。'))
+unit('D-11B-2','貝氏思路與列聯表','從結果回推來源，把結果相同的人放在一起看。',k=>Q('隨機抽取一件，已知有瑕疵，來自甲廠的機率為何？',`${k}/${k+3}`,`${k}/20`,`${k}/40`,'只看瑕疵那一直行。',`瑕疵共 ${k}+3 件，甲廠占 ${k} 件。`,'這是已知來自甲廠，反過來了。','這是同時滿足兩條件的機率。',[['來源','瑕疵','良品'],['甲',k,20-k],['乙',3,17]]))
+unit('N-10-6','等差求和','把開頭和結尾配對，每對都一樣多。總和 = 項數 × 首末平均。',k=>Q(`第 1 天跑 2 圈，每天多 2 圈。前 ${k+2} 天合計幾圈？`,(k+2)*(k+3),2*(k+2),(k+2)*(k+1),'最後一天是天數的兩倍，別少算一天。',`共 ${k+2} 天，平均 (2+${2*k+4})÷2 = ${k+3} 圈。`,'只算最後一天了。','加回最後一天看看。'))
+unit('F-11B-1','週期與頻率','一個完整循環花的時間是週期，每單位時間走幾圈是頻率。',k=>Q(`一個正弦波在第 2 秒到達最高，下一次最高在第 ${2+k} 秒。頻率為幾次／秒？`,`1/${k}`,k,`1/${k+2}`,'兩次相鄰最高點之間，剛好走一圈。',`週期 ${k+2}−2 = ${k} 秒，頻率為其倒數。`,'這是週期，單位是秒。','要扣除起始時間。'))
+unit('S-11B-1','展開圖與最短路徑','沿相鄰兩面走，把共用的邊當鉸鏈攤平，兩點間直線最短。',k=>Q(`兩面牆攤平後，兩點水平相隔 ${3*k} 公尺，高度差 ${4*k} 公尺。沿這兩面的最短路徑幾公尺？`,5*k,7*k,4*k,'攤平後走對角線，兩個方向是直角邊。',`利用 3：4：5 放大 ${k} 倍，斜邊長 ${5*k}。`,'先橫再直繞遠了。','還要考慮水平距離。'))
+unit('G-10-7','正射影與斜角','斜邊投到水平地面的長度，就是直角三角形的鄰邊。',k=>Q(`長 ${2*k} 公尺的路段與水平夾 60°，水平投影長幾公尺？cos 60° = 1/2。`,k,2*k,4*k,'水平投影 = 斜邊 × cos 夾角。',`${2*k} × 1/2 = ${k}。`,'這是原長，投影較短。','投影不會比原長更大。'))
+unit('D-10-2','看散布圖的趨勢','讀點群從左到右的大方向。落在同一條非水平直線上時，相關係數絕對值是 1。',(k,j)=>Q('下表各點畫成散布圖，相關係數為何？',j?1:-1,j?-1:1,0,'x 每增加 1，檢查 y 每次改變多少。',`每次固定${j?'增加':'減少'} 1，落在一條${j?'上升':'下降'}直線上。`,'數字都是正的不表示往上走。','這些點有完全的線性關係。',[['x',1,2,3],['y',k+2,k+(j?3:1),k+(j?4:0)]]))
+unit('N-10-3','幾何平均','兩個正數的幾何平均是乘積開根號，連續兩期的倍率可用它找等效倍率。',k=>Q(`兩期的成長倍率是 ${k} 和 ${4*k}。平均每期要乘幾倍才到同一結果？`,2*k,4*k*k,2.5*k,'找正數 m，讓 m² 等於兩個倍率的積。',`√(${k}×${4*k}) = ${2*k}。`,'這是兩期合計的倍率。','這是算術平均，不是連乘的平均。'))
+unit('G-10-7','正弦定理','同一個三角形中，每一邊除以對角的正弦都一樣。',k=>Q(`三角形中，30° 的對邊是 ${k}，90° 的對邊多長？sin 30° = 1/2。`,2*k,k/2,k,'90° 的正弦是 1，對邊也最長。',`${k} ÷ (1/2) = ${2*k} ÷ 1。`,'比值上下顛倒了。','兩個角不同，對邊也不同。'))
+unit('D-10-3','二項式係數','每一個括號選 x 或 1。要恰好兩個 x，就選兩個位置，不分先後。',k=>Q(`(1+x)^${k+2} 展開後，x² 的係數是？`,(k+2)*(k+1)/2,(k+2)*(k+1),k+2,'先數有順序的兩個位置，再除以 2。',`${k+2}×${k+1}÷2 = ${(k+2)*(k+1)/2}。`,'交換兩個位置是同一項。','這是一次項的係數。'))
+
+unit('D-10-2','中位數與名次','由小到大排列，兩頭一起往內數。筆數為奇數時，中位數正好在最中間一格。',k=>Q(`全班 ${2*k+1} 人成績相異，前 ${k+1} 名各加 5 分，其餘不變。原本中位數 70 分，調整後中位數是？`,75,70,72.5,'中間那位算在前幾名？這次有輪到他嗎？',`中間是第 ${k+1} 名，剛好加到他，前後順序不變。`,'中間的人也在加分名單裡。','人數奇數，不要取兩人平均。'))
+unit('D-10-4','等可能與路徑','先列出所有等可能的結果；即使走到相同位置，也要保留不同走法。',k=>Q(`轉盤等分成 ${k+3} 格。兩格停在原地，一格退一步，其餘前進。公平轉一次，前進的機率？`,`${k}/${k+3}`,`1/3`,`${k+2}/${k+3}`,'先數格子，不是數動作的名稱。',`能前進的有 ${k+3} − 2 − 1 = ${k} 格。`,'三個動作不一定等可能。','停在原地不算前進。'))
+unit('G-10-2','中垂線與斜率','中垂線通過線段中點，並與線段垂直。兩條非鉛直的垂直線，斜率乘積為 −1。',k=>Q(`A(0, 0)、B(2, ${2*k})，線段 AB 的中垂線斜率？`,`−1/${k}`,k,`1/${k}`,'先找 AB 的斜率。',`AB 斜率 ${2*k}÷2 = ${k}。取負倒數，得 −1/${k}。`,'這是 AB 的斜率。','還要反號。'))
+unit('F-11B-1','週期看餘數','循環燈每走完整一輪就回到起點。把總時間除以一輪的秒數，只看剩下多少秒。',k=>Q(`燈每 ${k+3} 秒從頭循環。開機 ${3*(k+3)+2} 秒時，距離下一輪開始還有幾秒？`,k+1,2,k+3,'先扣掉已走完的三輪，注意題目問還剩多久。',`走完三輪又 2 秒，還有 ${k+3} − 2 = ${k+1} 秒。`,'這是走過多久。','這是整輪時間。'))
+unit('G-11B-2','向量夾角與長度','內積也等於兩個向量長度的乘積，再乘夾角的餘弦。',k=>Q(`兩個向量長度為 ${k} 和 4，夾角 120°。內積為何？cos 120° = −1/2。`,-2*k,2*k,4*k,'夾角是鈍角時，內積會是負的。',`${k}×4×(−1/2) = ${-2*k}。`,'這會是夾角 60° 的答案。','還沒乘餘弦。'))
+unit('A-11B-1','矩陣的線性組合','矩陣乘直行時，輸入的兩格就是左右兩行各自的倍數。',k=>Q(`A 乘 (1, 0)ᵀ 得 (2, 1)ᵀ，乘 (0, 1)ᵀ 得 (3, 12)ᵀ。那麼 A 乘 (${k}, 1)ᵀ 的上格？ᵀ 表示把這排數轉成直行。`,2*k+3,k+12,2*k+1,'第一個輸出放大，再加第二個輸出。',`第一個上格 2 放大 ${k} 倍，再加第二個上格 3，等於 ${2*k+3}。`,'這是下格。','請挑兩個輸出的上格。'))
+unit('D-10-2','標準差與平移','每筆一起加同樣的數，整群平移，分散程度不變；乘上正數則距離等比例放大。',k=>Q(`原標準差 ${k}，把每筆都乘 2 再加 5。新標準差多少？`,2*k,2*k+5,k,'哪個動作改變了資料之間的距離？',`每一筆和平均的距離都變 2 倍，標準差也是 ${2*k}。`,'加 5 不會讓兩筆資料離更遠。','乘 2 會拉大距離。'))
+unit('S-11B-1','空間的歪斜線','兩直線若不平行又不相交，在空間中就是歪斜線。判斷時要把線想成無限延長。',k=>Q(`邊長 ${k} 的正方體，取底面的前緣和頂面的左緣，所在直線的關係為何？`,'歪斜','相交','平行','一條左右，一條前後，再看是否同高度。',`高度差 ${k}，永不相交；方向也不平行，所以歪斜。`,'從上方看似相交，其實高度不同。','兩條線方向不同。'))
+unit('G-10-7','夾角與面積','兩邊夾角求三角形面積：一邊當底，另一邊乘夾角的正弦就是高。',k=>Q(`三角形兩邊為 ${k} 與 8，夾角 30°。面積是多少？sin 30° = 1/2。`,2*k,4*k,8*k,'先把 8 投到高度方向，再乘底除以 2。',`高 8×1/2 = 4，面積 ${k}×4÷2 = ${2*k}。`,'注意三角形要再除以 2，還要用正弦找高。','兩邊相乘並不是三角形的面積。'))
+unit('N-10-3','算幾不等式','兩正數的算術平均不小於幾何平均。乘積固定時，兩數相等，和才最小。',k=>Q(`長方形面積 ${k*k} 平方公尺，周長最少幾公尺？`,4*k,2*k,k,'長與寬都取面積的平方根時，形狀是正方形。',`長＋寬至少 2√${k*k} = ${2*k}，周長至少 ${4*k}，正方形可取到。`,'這是長加寬。','這只是一邊。'))
+unit('D-11B-1','檢查機率估計','兩件事若不可能同時發生，機率就能直接加，合計不能超過 1。',k=>Q(`甲、乙不可能同時得獎。有人估甲有 ${10*k}% 機率得獎，則乙得獎的機率最多百分之幾？`,100-10*k,100,100-k,'把所有可能看成 100%，扣掉甲的部分。',`100% − ${10*k}% = ${100-10*k}%。可能還有其他人得獎，所以這只是上限。`,'還要留給甲。','檢查扣掉的百分比。'))
+unit('N-10-6','等比級數','把每一項列出再相加。每次固定乘同一個數的是等比數列。',k=>Q(`第一天騎 ${8*k} 公里，之後每天都騎前一天的一半。四天總共騎幾公里？`,15*k,k,14*k,'先列出四天分別騎多少。',`${8*k} + ${4*k} + ${2*k} + ${k} = ${15*k}。`,'這是最後一天。','還漏了第四天。'))
+
+// Independent, two-step checks after an unaided solution. Never use for the first example.
+const checks={
+0:k=>Q(`工廠要把整數克的包裝控制在 ${100*k} 克上下，誤差「不到 1%」。一共有幾種合格重量？`,2*k-1,2*k+1,2*k,`誤差要小於 ${k} 克；從正好不差開始，兩側各還能差多少？`,`中間一種；往下和往上各 ${k-1} 種。共 1 + 2×${k-1} = ${2*k-1} 種。`,'兩個邊界都要排除。','把正中間也列出來，兩側要對稱。'),
+1:k=>Q(`f(x) = x² + ${k}x。若 f(−1) + f(1) = a，a 是多少？`,2,2*k,0,'先各算一次再相加，別直接把 x 加在一起。',`(1 − ${k}) + (1 + ${k}) = 2。一次項抵銷，平方項留下。`,'一次項會抵銷。','負數平方仍是正的。'),
+2:k=>Q(`計程車第 2 公里累計 ${60+k*2} 元，第 5 公里 ${60+k*5} 元。若總價對里程呈直線，第 8 公里幾元？`,60+k*8,60+k*5,60+k*5+3,`第 2 到第 5 公里，和第 5 到第 8 公里，距離一樣長。`,`每公里增加 ${k} 元。第 5 公里後再加 ${3*k} 元。`,'這是第 5 公里的價格。','每公里的費用不是一元。'),
+3:k=>Q(`甲組 ${k} 人平均 60 分，乙組 ${2*k} 人平均 90 分，兩組合起來平均幾分？`,80,75,70,'人多的那組要算兩份。',`(${k}×60 + ${2*k}×90) ÷ ${3*k} = 80。`,'兩組人數不同，不能直接平均。','乙組較多人，答案應更接近 90。'),
+4:k=>Q(`志工中，搭車的有 ${2*k} 人、走路的有 ${3*k} 人，其他人都是騎車的。搭車者 ${k} 人戴眼鏡，走路者 ${k-1} 人戴眼鏡，騎車者 1 人戴眼鏡。從戴眼鏡的人當中等機率選出 1 人，搭車的機率？`,`${k}/${2*k}`,`${k}/${5*k}`,`${k}/${2*k-1}`,'重新數分母：三種交通方式中戴眼鏡的都算。',`戴眼鏡共 ${k} + ${k-1} + 1 = ${2*k} 人，其中 ${k} 人搭車。`,'分母要限定在戴眼鏡的人。','還有 1 位騎車的人。'),
+5:k=>Q(`第一個月有 ${k} 位會員。每到下一個月，會員變成原來 2 倍後再增加 1 人。第 3 個月有多少人？`,4*k+3,4*k+2,4*k,'第二個月增加的那一位也會被翻倍。',`${k} → ${2*k+1} → ${4*k+3}。`,'第二個月多的一位也會一起乘 2。','還有每月新加的 1 人。'),
+6:k=>Q(`A(${k}, −4, 3) 先垂直移到 xz 平面，再從落點垂直移到 x 軸。實際共走幾單位？`,7,5,4,'分兩段列出落點。先把 y 歸零，再把 z 歸零。',`先到 (${k}, 0, 3)，再到 (${k}, 0, 0)，長度 4 + 3 = 7。`,'這是直接去 x 軸的最短路線，題目要分兩段走。','這只走完第一段。'),
+7:k=>Q('兩店各買 2 支筆、3 本書。依表計算兩筆總額，乙店比甲店貴幾元？',7,3,5,'分別橫讀兩家店。也可以先看單價相差多少。',`筆每支貴 2 元、書每本貴 1 元。2×2 + 1×3 = 7 元。`,'這只買了各一件。','筆的價差是 2 元，記得乘數量。',[['店家','筆','書'],['甲',k,k+4],['乙',k+2,k+5]]),
+8:k=>Q(`u = (1, 2)、v = (−1, 1)。若 a u + v = (${k-1}, b)，則 b 為何？`,2*k+1,2*k-1,2*k,'先用第一個分量求 a。',`a − 1 = ${k-1}，故 a = ${k}。再算 2a + 1 = ${2*k+1}。`,'v 的第二個分量是正 1。','別忘了加上 v 的第二個分量。'),
+10:k=>Q(`${k+2} 人中有一對兄弟。要選兩名代表，不分順序，兄弟不能同時入選。有幾種選法？`,(k+2)*(k+1)/2-1,(k+2)*(k+1)/2,k*(k-1)/2,'先算所有選法，不能選的是哪一對？',`所有組合 ${k+2}×${k+1}÷2，只有兄弟配對要扣 1。`,'還有一組不能選。','兄弟可以各自和別人搭配。'),
+12:k=>Q(`圓心 (${k}, 2)，圓通過 (${k+3}, 6)。標準式 (x−${k})² + (y−2)² = c，c 是多少？`,25,5,7,'把圓上的坐標直接代入。',`c = 3² + 4² = 25。`,'這是半徑，右邊是它的平方。','要算兩個差的平方和。'),
+14:k=>Q(`某段曲線的高度 h = ${k+6} − (x−${k})²。寬度坐標只取 ${k+1} ≤ x ≤ ${k+4}，這段最高是多少？`,k+5,k+6,k+2,'頂點在區間外，從允許的範圍挑距離頂點最近的位置。',`最近為 x = ${k+1}。高度 ${k+6} − 1 = ${k+5}。`,'頂點不在題目給的範圍裡。','最近的位置只差 1。'),
+17:k=>Q(`商品原價 ${100*k} 元，先漲 10% 再降 10%。比原價少幾元？`,k,0,10*k,'第二次的 10% 是用新價格算。',`${100*k}×1.1×0.9 = ${99*k}，比原價少 ${k} 元。`,'計算百分比的基準不同。','兩次變動有一部分抵銷了。'),
+23:k=>Q(`潮位 h = ${k+4} + ${k} sin t（公尺）。從最低到最高，水位升高幾公尺？`,2*k,k,2*k+4,'sin t 會從 −1 到 1。',`最低 4，最高 ${2*k+4}，上升 ${2*k} 公尺。`,'振幅只算到中心線。','最高水位還要減去最低水位。')};
+function problem(r){return r.transfer&&checks[r.i]?checks[r.i](2+r.n%6):make(r.i,r.n)}
+
+const $=s=>document.querySelector(s), M=$('main'),nav=$('nav'), key='gsat-b.116.path1',DAY=86400000,today=()=>Math.floor((Date.now()+28800000)/DAY),date=d=>new Date(d*DAY).toISOString().slice(5,10).replace('-','/'),exam=Date.UTC(2027,0,24)/DAY;
+const order=bank.map((_,i)=>i),arr=n=>Array.from({length:n},(_,i)=>i),years=[115,114,113,112,111],fmt=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+const clean=()=>({v:1,day:today(),goal:4,num:0,learned:[],history:[],skills:order.map(()=>({n:0,level:0,seen:0,due:0,last:0,flag:'',pause:0})),diag:null,initial:null,run:null,papers:{},round:0});
+const int=(n,a=0,b=9999999999999)=>Number.isSafeInteger(n)&&n>=a&&n<=b,ids=v=>Array.isArray(v)&&v.every(i=>int(i,0,bank.length-1));
+function valid(s){try{if(s?.v===1&&Array.isArray(s.skills)&&s.skills.length===52)s.skills.push(...clean().skills.slice(52));return s.v===1&&[2,4,6].includes(s.goal)&&[s.num,s.round,s.day].every(n=>int(n,0,1000000))&&ids(s.learned)&&Array.isArray(s.skills)&&s.skills.length===bank.length&&s.skills.every(x=>[x.n,x.seen,x.last,x.due,x.pause].every(n=>int(n,0,1000000))&&int(x.level,0,4)&&['','錯','猜','提示','看解答','未答','待確認'].includes(x.flag))&&Array.isArray(s.history)&&s.history.length<=200&&s.history.every(x=>ids([x.i])&&int(x.d,1,100000)&&typeof x.r==='string'&&x.r.length<40)&&(!s.initial||Array.isArray(s.initial)&&s.initial.length===8&&s.initial.every(x=>['自行答對','選錯','猜對','未答','不確定'].includes(x)))&&(!s.diag||int(s.diag.pos,0,8)&&int(s.diag.start)&&Array.isArray(s.diag.a)&&s.diag.a.length===8&&s.diag.a.every(a=>int(a.p,-1,2)&&typeof a.g==='boolean'))&&(!s.run||ids([s.run.i])&&int(s.run.n,0,1000000)&&int(s.run.h,0,2)&&int(s.run.p,-1,2)&&int(s.run.err,0,9999999)&&typeof s.run.g==='boolean'&&typeof s.run.end==='boolean'&&typeof s.run.reveal==='boolean')&&s.papers&&typeof s.papers==='object'&&!Array.isArray(s.papers)&&Object.keys(s.papers).every(y=>String(+y)===y&&years.includes(+y)&&validPaper(s.papers[y],+y))}catch{return false}}
+let s=clean(),stored=true,stale=false,clockid,tab=0;
+try{const old=localStorage.getItem(key);if(old){let v=JSON.parse(old);if(!valid(v))throw Error();s=v}localStorage.setItem(key,JSON.stringify(s))}catch{stored=false}
+function save(){if(stored&&!stale)try{localStorage.setItem(key,JSON.stringify(s))}catch{stored=false}$('#storage').textContent=stale?'另一頁有更新。':stored?'進度只存這個瀏覽器 · 不上傳作答 · 版本 1.0':'暫存模式 · 離開前請備份';$('#notice').textContent=stale?'另一個分頁已更新，請重新整理以載入，這一頁暫停寫入。':stored?'':'無法使用原本的儲存空間。此分頁仍可練習，離開前請到「進度」備份。'}
+window.addEventListener('storage',e=>{if(e.key===key){stale=true;save()}});
+function day(){if(s.day!==today()){s.day=today();s.learned=[]}}
+function el(p,t,v='',c=''){let a=document.createElement(t);a.className=c;a.textContent=v;p.append(a);return a}
+const div=(p,c='',v='')=>el(p,'div',v,c),row=p=>div(p,'row'),card=(p=M)=>div(p,'card'),h=(p,t)=>el(p,'h2',t),small=(p,t)=>el(p,'p',t,'small'),txt=(p,t,c='')=>el(p,'p',t,c),label=(p,t)=>el(p,'span',t,'tag'),fold=(p,t,c='box')=>{let d=el(p,'details','',c);el(d,'summary',t);return d};
+function btn(p,t,f,c=''){let b=el(p,'button',t,c);b.type='button';b.onclick=f;return b}
+const go=(p,t,f)=>btn(p,t,f,'main');function link(p,t,u){let a=el(p,'a',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
+function table(p,rows){const t=el(p,'table');rows.forEach((r,i)=>{let tr=el(t,'tr');r.forEach((x,j)=>el(tr,i&&j?'td':'th',x))});return t}
+function pick(p,t,map,cur,cb){const a=el(p,'select');a.setAttribute('aria-label',t);for(let k in map){let o=el(a,'option',map[k]);o.value=k}a.value=cur;a.onchange=()=>cb(a.value);return a}
+function check(p,t,v,cb){let l=el(p,'label'),c=el(l,'input');c.type='checkbox';c.checked=v;c.onchange=()=>cb(c.checked);el(l,'span',t)}
+function ask(t,msg,f){let d=$('dialog');d.querySelector('h2').textContent=t;d.querySelector('p').textContent=msg;let r=d.querySelector('div');r.replaceChildren();btn(r,'先不要',()=>d.close());go(r,'確定',()=>{d.close();f()});d.showModal()}
+function clear(i){clearInterval(clockid);day();tab=i;M.replaceChildren();nav.replaceChildren();['今天','課程','歷屆','進度'].forEach((t,j)=>{let b=btn(nav,t,[home,courses,archive,stats][j]);if(i===j)b.setAttribute('aria-current','page')});M.focus({preventScroll:true});scrollTo(0,0);save()}
+function timer(p,start,min){let a=el(p,'span','','clock');function tick(){let t=min*60-Math.floor((Date.now()-start)/1000);a.textContent=t>0?'剩 '+fmt(t):'時間到 · 超過 '+fmt(-t)+'，請交卷'}tick();clockid=setInterval(tick,500)}
+function prog(p,n,m){let a=el(p,'progress');a.max=m;a.value=Math.min(m,n);a.setAttribute('aria-label',`${n} / ${m}`)}
+function status(i){let x=s.skills[i];return x.flag?x.flag==='未答'||x.flag==='待確認'?'待確認':'待補強':!x.level?'尚未練':x.due<=today()?'今天複習':x.level>=2?'跨日答對':date(x.due)+' 複習'}
+function record(i,r,from){day();let x=s.skills[i],d=today(),ok=r==='獨立',skip=r==='未答'||r==='待確認';if(!skip){x.seen++;if(from==='練習')s.learned.push(i)}
+if(ok){if(x.last!==d||!x.level)x.level=Math.min(x.level+1,4);x.last=d;x.flag='';x.due=d+[0,1,3,6,9][x.level];x.pause=0}
+else if(skip){if(!x.flag)x.flag=r;x.pause=from==='練習'?s.num+2:0}
+else{x.flag=r;x.level=0;x.due=d;x.pause=from==='練習'&&s.history.slice(0,2).some(z=>z.i===i&&z.r.startsWith('練習')&&z.r!=='練習 · 獨立')?s.num+2:0}
+s.history.unshift({i,d,r:from+' · '+r});s.history.length=Math.min(s.history.length,200)}
+function rank(i){let x=s.skills[i],k=x.flag?(['待確認','未答'].includes(x.flag)?3:0):x.level?x.due<=today()?1:6:2;
+if(x.pause>s.num)k=8;if(k===1&&s.learned.length%2===1)k=2.5;if(k===0&&s.learned.length&&s.learned.length%3===2)k=2.7;if(k===3&&s.learned.length%3===1)k=1.5;if(k===2){if([30,35,36,37].includes(i))k=4;else if(s.skills.some((v,j)=>v.seen&&bank[j].code===bank[i].code))k=3.4;}return k*100000000+(k===6||k===1?x.due*1000:0)+x.seen*10+i/100}
+function next(){return [...order].sort((a,b)=>rank(a)-rank(b))[0]}
+function why(i){let x=s.skills[i];return x.flag?({錯:'上次沒有全對。先看一個不同的例子，再自己試。',猜:'上次猜對，這次換題確認。',提示:'上次用了提示，換題再試。',看解答:'看過解法了。現在試著自己做。'}[x.flag]||'還不知道會不會。先試一題，不當作錯題。'):!x.level?'還沒練過這個觀念，先用一題找起點。':x.due<=today()?'今天該複習了。先不要翻筆記。':'今天沒有到期題，想多練可以做一題混合複習。'}
+function start(i){if(s.diag&&i<8)return ask('短測還在進行','先回到測驗交卷，再看對應練習。',diagnose);if(s.run&&!s.run.end){if(s.run.i===i)return practice();return ask('換練習？','目前這題會保留為待確認，不計錯。',()=>{s.num++;record(s.run.i,'未答','練習');s.run=null;start(i)})}let x=s.skills[i];s.run={i,transfer:!!checks[i]&&x.level>0&&(!x.n||x.n%2===1),n:x.n++,g:false,p:-1,h:0,err:0,end:false,reveal:false};practice()}
+function heading(p,t,m){let a=div(p);div(a,'eyebrow',t);el(a,'h1',m)}
+function metrics(p,vals){let r=div(p,'grid3');vals.forEach(([v,t])=>{let d=div(r,'metric');el(d,'b',v);el(d,'small',t)})}
+function intro(p){let d=fold(p,'第一次來？看自學方法');d.append($('#guide').content.cloneNode(true));small(d,'起點測驗、課內練習與歷屆作答都只留在這個瀏覽器。共享裝置請留意隱私。')}
+function home(){clear(0);let d=exam-today(),hero=div(M,'hero');hero.append($('#mount').content.cloneNode(true));let active=s.run&&!s.run.end,ready=s.initial||s.history.length||active,i=active?s.run.i:next(),done=s.learned.length>=s.goal;
+let a=d>0?`考前 ${d} 天` :d===0?'考試日 · 考前暖身':'自由複習';let top=s.diag?'接著完成短測':ready?(done&&!active?'今天的份量到了':bank[i].name):'先找能拿回的分數';heading(hero,a+'　/　'+(s.diag?'短測中':ready?'下一步':'起點短測'),top);
+txt(hero,s.diag?'之前的答案都還在，倒數從開始時算。':!ready?'8 分鐘，8 題。交卷後我會挑一個地方陪你練。用紙筆，不用計算機。':active?'你上次停在這題，從這裡繼續。':done?`下次先看「${bank[i].name}」。可以先收工，不用一次做完。`:why(i));let r=row(hero);
+if(s.diag||!ready){go(r,s.diag?'繼續短測':'開始 8 分鐘',diagnose);if(!s.diag)btn(r,'接續舊短測',legacy)}else{go(r,done&&!active?'再練一題':'繼續學習',()=>start(i));btn(r,'自己選課',courses)}
+if(!ready&&!s.diag){let box=card();h(box,'做過原來的 8 分鐘短測？');txt(box,'不用重考。點「接續舊短測」，只標記你記得的結果，其他保持不確定。');btn(box,'直接選想補的課',courses);small(box,'不需登入，也不用把結果傳給別人。換手機可到「進度」匯入備份。')}
+else{let box=card(),b=div(box,'between');h(b,'今天的節奏');pick(b,'每日自編練習份量',{2:'趕時間 · 2 題',4:'剛剛好 · 4 題',6:'多練點 · 6 題'},s.goal,v=>{s.goal=+v;home()});metrics(box,[[`${s.learned.length}/${s.goal}`,'完成練習'],[order.filter(j=>status(j)==='待補強').length,'待補強'],[order.filter(j=>status(j)==='今天複習').length,'到期複習']]);prog(box,s.learned.length,s.goal);small(box,'份量只計課內練習，含看完解法。優先補卡點，再穿插複習和新課。');if(!s.diag)plan(box,d);if(s.initial)btn(box,'看短測結果',results);else if(!s.diag){btn(box,'接續舊短測',legacy);btn(box,'做起點短測',diagnose)}}
+let grid=div(M,'grid'),b=card(grid);h(b,'題型練習');txt(b,'從單選到手寫，練習換題型時怎麼下筆。');btn(b,'練 5 種作答方式',formats);b=card(grid);h(b,'數 B 歷屆試題');txt(b,'111～115 學年度。只做幾題，或計時寫一整回。');btn(b,'選一份題本',archive);
+for(let y of years)if(s.papers[y]&&!s.papers[y].done)go(M,`回到 ${y} 年試卷`,()=>paper(y));intro(M)}
+function legacy(){clear(0);let p=card();h(p,'接續舊短測');txt(p,'舊版不會存答案。只需用下方選單標記一次，不用貼文字。沒把握的題號保留「不確定」。');let a=items.map(()=> '不確定'),boxes=[];let all=btn(p,'先把 8 題都標成自行答對，再改少數題');let opt=['自行答對','選錯','猜對','未答','不確定'];items.forEach(([n],i)=>{let r=div(p,'between');el(r,'b',`${i+1}　${n}`);boxes.push(pick(r,n,Object.fromEntries(opt.map(v=>[v,v])),a[i],v=>a[i]=v))});all.onclick=()=>boxes.forEach((b,i)=>a[i]=b.value=opt[0]);go(p,'依這份紀錄選課',()=>{if(a.every(x=>x==='不確定'))return courses();submit(a)});btn(p,'回今天',home)}
+function submit(a){s.initial=a;s.diag=null;a.forEach((t,i)=>{if(t!=='不確定'||!s.skills[i].seen)record(i,{'自行答對':'獨立','選錯':'錯','猜對':'猜','未答':'未答','不確定':'待確認'}[t],'起點')});results()}
+function results(){clear(0);let p=card(),i=next();heading(p,'起點短測 · 不換算級分','接著練：'+bank[i].name);txt(p,why(i));go(p,'繼續學習',()=>start(i));metrics(p,[[s.initial.filter(t=>t==='自行答對').length,'自行答對'],[s.initial.filter(t=>t==='選錯').length,'選錯'],[s.initial.filter(t=>t==='猜對').length,'猜對']]);small(p,'未答與不確定另列，不算選錯。點各題看走法。');items.forEach((q,i)=>{let b=fold(p,`${i+1}　${q[0]}　·　${s.initial[i]}`,'');txt(b,q[1]);txt(b,`答案 ${'ABC'[q[3]]}　${q[2][q[3]]}。${q[5]}`,'good');btn(b,'換一題試試',()=>start(i))});btn(p,'回今天',home)}
+function diagnose(){if(!s.diag)s.diag={pos:0,start:Date.now(),a:items.map(()=>({p:-1,g:false}))};clear(0);let {pos:i,a,start}=s.diag,p=card();p.classList.add('thin');let r=div(p,'between');h(r,i===8?'交卷前檢查':`第 ${i+1} / 8 題`);timer(r,start,8);let n=a.filter(x=>x.p>=0).length;prog(p,n,8);
+if(i===8){txt(p,`已答 ${n} 題，未答 ${8-n} 題。點題號可回去改。`);a.forEach((x,j)=>btn(p,`${j+1}　${items[j][0]}　·　${'ABC'[x.p]||'未答'}${x.g?'（猜）':''}`,()=>{s.diag.pos=j;diagnose()}));go(p,'交卷，安排下一課',()=>submit(a.map((x,j)=>x.p<0?'未答':x.p!==items[j][3]?'選錯':x.g?'猜對':'自行答對')));return}
+let q=items[i],x=a[i];txt(p,q[1],'question');let answers=div(p,'answers');q[2].forEach((v,j)=>option(answers,j,v,x.p===j,()=>{x.p=j;save();[...answers.children].forEach((a,k)=>a.setAttribute('aria-pressed',k===j))}));check(p,'這題是猜的',x.g,v=>{x.g=v;save()});r=row(p);if(i)btn(r,'上一題',()=>{s.diag.pos--;diagnose()});go(r,i===7?'檢查答案':'下一題',()=>{s.diag.pos++;diagnose()});btn(r,'跳過',()=>{x.p=-1;x.g=false;s.diag.pos++;diagnose()});btn(p,'提前檢查／交卷',()=>{s.diag.pos=8;diagnose()},'ghost');small(p,'時間到會提醒，不會自動交卷。離開標記會保存，計時不中斷。')}
+function option(p,j,v,sel,f){let b=btn(p,'',f,'answer');b.setAttribute('aria-pressed',sel);el(b,'b','ABCDE'[j]);el(b,'span',v);return b}
+
+function draw(p,i,n,q){const k=n%6+2,j=n%2,r=n%3;if(![0,2,3,5,6,7,13,14,19,20,23,24,30,31,33,34,39,45,46,48,52,54,58,59,60,61].includes(i))return;
+let ink='#164957',accent='#c34d22',gray='#869fa7',green='#0f7962';const part=(t,props={},parent=svg)=>{let v=document.createElementNS('http://www.w3.org/2000/svg',t);Object.entries(props).forEach(([a,b])=>v.setAttribute(a,b));parent.append(v);return v};let svg=part('svg',{viewBox:'0 0 320 158',role:'img','aria-label':bank[i].name+'圖解。'+q.why,style:'max-height:210px;background:white;border-radius:12px;width:100%'},p);const ln=(x1,y1,x2,y2,stroke=ink,w=2,d='')=>part('line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':d}),point=(cx,cy,fill=accent,rad=4)=>part('circle',{cx,cy,fill,r:rad,stroke:accent,'stroke-width':1.5}),text=(x,y,t,fill=ink)=>part('text',{x,y,fill,'font-size':14,'text-anchor':'middle'}).textContent=t,path=(d,stroke=ink,w=2)=>part('path',{d,stroke,fill:'none','stroke-width':w});
+if(i===0||i===19||i===52){ln(18,88,302,88,gray);let a=i===0?[98*k,100*k,102*k]:i===19?[60-2*k,60,60+3*k]:['最低',`第 ${k+1} 名`,'最高'];a.forEach((v,b)=>{let x=50+110*b;text(x,115,v);ln(x,80,x,96);point(x,88,i===0&&!j&&b!==1?'white':accent,5)});text(160,42,i===0?j?'實心：兩端都算':'空心：兩端都不算':i===19?'平均左邊少 2 個標準差，右邊多 3 個':'前後各有 '+k+' 人');if(i===19){svg.replaceChildren();ln(15,80,302,80,gray);for(let m=-2;m<=3;m++){ln(34+50*(m+2),75,34+50*(m+2),88);text(34+50*(m+2),108,60+m*k);text(34+50*(m+2),64,m,green)}point(j?34:284,80);text(160,25,'上排：標準化　下排：原分數')}return}
+if([2,3,5,20,48,58].includes(i)){let vals=i===2?[30,30+(j?3:-3)*k]:i===3?[70,70+k,70+2*k]:i===5?[k,2*k,4*k]:i===20?[k+10,k+12]:i===58?[5,2*k+5,4*k+5]:[k+2,k+(j?3:1),k+(j?4:0)];let lo=Math.min(...vals),hi=Math.max(...vals);ln(35,12,35,127,gray);ln(35,127,300,127,gray);let prev;vals.forEach((z,a)=>{let x=70+a*(198/(vals.length-1)),y=106-(z-lo)*69/(hi-lo);if(prev&&![3,5,48,58].includes(i))ln(...prev,x,y,green,3);prev=[x,y];point(x,y);text(x,y-10,z);text(x,147,i===2?[2,5][a]+' 分':i===20?'x='+[k,k+1][a]:i===58?[0,k,2*k][a]:a+1)});if(i===3)ln(46,71.5,292,71.5,green,2,'5 4');return}
+if(i===6||i===39||i===59){let a=[110,98],b=[235,98],c=[55,135],d=[180,135],pts=[a,b,c,d,...[a,b,c,d].map(([x,y])=>[x,y-78])];for(let m=0;m<8;m++)for(let z of [1,2,4])if(!(m&z))ln(...pts[m],...pts[m+z],gray,1.5);if(i===59){ln(...c,...d,accent,4);ln(...pts[4],...pts[6],green,4);text(240,46,'頂面');text(249,143,'底面');return}if(i===39){point(...pts[7]);if(j){ln(...a,...pts[4],ink,3);ln(...pts[7],...pts[4],accent,3);text(245,86,'紅線到 z 軸')}else{ln(...pts[7],...a,green,3);text(245,86,'空間對角線')}text(237,16,'示意，非等比例');return}let m=i===6?[4,1,2][r]:4;ln(...pts[7],...pts[7-m],accent,4,'5 3');point(...pts[7]);point(...pts[7-m],green);text(263,62,i===6?['z','x','y'][r]+' 方向':'空間對角線');text(237,16,'示意，非等比例');return}
+if(i===7){for(let b=0;b<2;b++)for(let a=0;a<2;a++)text(50+58*a,60+b*42,q.table[b+1][a+1],j===b?accent:gray);part('rect',{x:21,y:36+42*j,width:116,height:35,stroke:accent,fill:'none',rx:6});text(155,80,'×');text(188,60,3);text(188,102,2);text(219,80,'=');text(260,60+j*42,q.ans,accent);text(260,102-j*42,'…');text(160,137,'看框內橫排，配右側直行');return}
+if(i===13||i===33){let cx=150,cy=78;part('circle',{cx,cy,r:54,fill:'none',stroke:ink,'stroke-width':2});if(i===13){let x=cx+54*(k+1-r)/k;ln(cx,cy,x,cy,gray);ln(x,10,x,146,accent,3);point(cx,cy,ink);text(96,150,'半徑 '+k);text(231,150,'直線 x = '+(k+1-r))}else{part('ellipse',{cx,cy,rx:54,ry:10,stroke:gray,fill:'none'});part('ellipse',{cx,cy:31,rx:27,ry:5,stroke:accent,fill:'none','stroke-width':2});text(240,37,'北緯 60°');text(229,83,'赤道')}return}
+if(i===14){path(j?'M 62 134 Q160 -76 258 134':'M 62 20 Q160 230 258 20',green,3);point(160,j?29:125);text(160,j?19:148,`(${k}, ${k+3})`);text(160,78,j?'最高':'最低');return}
+if(i===23||i===45){let samples=Array.from({length:121},(_,a)=>`${a?'L':'M'}${36+2*a} ${80-42*Math.cos(a/80*2*Math.PI)}`).join(' ');path(samples,green,3);ln(24,80,295,80,gray,1,'4 3');point(36,38);point(196,38);point(116,122);if(i===23){text(36,25,2*k+8);text(116,145,8);ln(196,38,196,80,accent);text(240,66,'振幅 '+k)}else{ln(36,26,196,26,accent);text(116,19,'週期 '+k+' 秒');text(39,62,'2 秒');text(196,62,k+2+' 秒')}return}
+if(i===30||i===31||i===54){ln(16,80,304,80,gray);ln(160,8,160,151,gray);text(303,68,'x');text(173,14,'y');if(i===30){let x=160+7*k,y=80-7*(k+1),u=j?320-x:x,v=j?y:160-y;ln(x,y,u,v,green,2,'4 4');point(x,y,ink);point(u,v);text(43,21,'橘點：鏡射後')}else if(i===31){let x=j?160:100,y=j?140:80;ln(160,80,x,y,accent,3);point(x,y);text(60,31,j?'270°':'180°')}else{ln(160-50/k,130,160+50/k,30,green,3);ln(86,80-74/k,234,80+74/k,accent,3);point(160,80);text(52,26,'交點是中點');text(251,130,'橘色：中垂線')}return}
+if(i===34){if(!r)part('ellipse',{cx:160,cy:80,rx:101,ry:48,stroke:green,fill:'none','stroke-width':3});else path(r===1?'M55 17 Q160 237 265 17':'M 56 10 Q200 80 56 150 M264 10 Q120 80 264 150',green,3);return}
+if(i===61){part('rect',{x:101,y:20,width:118,height:118,stroke:green,fill:'none','stroke-width':3});text(160,85,'面積 '+k*k);text(160,151,k);return}
+if(i===60){let x=45+26*k,f=45+104*Math.sqrt(3);path(`M45 132 L${x} 132 L${f} 28 Z`,ink);ln(x,132,f,132,gray,1,'4 4');ln(f,28,f,132,accent,2,'5 3');text(f+38,87,'高 4');text(124,67,8);text(45+13*k,150,k);text(147,18,'30° 的對邊是高');return}let height=i===60?58:112,width=i===60?175:84;path(`M70 132 H${70+width} V${132-height} Z`,ink,2.5);ln(70+width,132-height,70+width,132,accent,3);text(70+width/2,150,i===60?k:3*k);text(96+width,132-height/2,i===60?4:4*k);text(54+width/2,118-height/2,i===60?8:5*k);text(220,25,'示意，非等比例')}
+
+function demo(p,i,n){let u=bank[i],v=make(i,n+5),b=div(p,'note stack');el(b,'b','先看示範 · '+u.name);txt(b,u.rule);txt(b,'換個例子：'+v.text);if(v.table)table(b,v.table);draw(b,i,n+5,v);txt(b,v.why+' 答案：'+v.ans,'formula');small(b,'把例子蓋起來。換一題，不用記住剛才的答案。')}
+function lab(p,i){let z=div(p,'note stack');if(i===6){el(z,'b','換個平面，哪一格會變成 0？');let b=row(z),out=div(z,'stack');function show(j){out.replaceChildren();let a=[3,-4,12],c=a.slice();c[j]=0;table(out,[['方向','x','y','z'],['出發',...a],['落點',...c]]);txt(out,`只動 ${'xyz'[j]}：距離 = |${a[j]}| = ${Math.abs(a[j])}。`);[...b.children].forEach((v,k)=>v.setAttribute('aria-pressed',k===j))}['yz 平面','xz 平面','xy 平面'].forEach((t,k)=>btn(b,t,()=>show(k)));show(2);return}
+if(i===7){el(z,'b','換一橫排，帳單差多少？');let b=row(z),out=div(z,'stack');function show(k){out.replaceChildren();let t=table(out,[['店家','筆','紙'],['甲',2,3],['乙',1,4]]);t.rows[k+1].className='good';txt(out,`買 5 支筆、2 張紙，${'甲乙'[k]}店：${k?1:2}×5 + ${k?4:3}×2 = ${k?13:16} 元。`);[...b.children].forEach((v,j)=>v.setAttribute('aria-pressed',j===k))}btn(b,'甲店 · 上格',()=>show(0));btn(b,'乙店 · 下格',()=>show(1));show(0);return}
+el(z,'b','先想：這個數字改了，答案往哪裡走？');let a=el(z,'input');a.type='range';a.min=1;a.max=6;a.value=1;a.setAttribute('aria-label','切換六個示範例');let b=div(z,'between'),o=div(z,'stack');btn(b,'上一例',()=>{a.stepDown();change()});let val=el(b,'b');btn(b,'下一例',()=>{a.stepUp();change()});function change(){let n=+a.value-1,q=make(i,n);val.textContent='例 '+(n+1)+' / 6';o.replaceChildren();txt(o,q.text);if(q.table)table(o,q.table);draw(o,i,n,q);txt(o,q.why+' 答案：'+q.ans,'formula')}a.oninput=change;change()}
+function practice(){clear(0);let r=s.run,{i,n}=r,x=s.skills[i],u=bank[i],q=problem(r),p=card();p.classList.add('thin');let a=div(p,'between');label(a,u.code);small(a,r.transfer?'自編 · 兩步挑戰':'自編 · 基礎單選');h(p,u.name);
+if(r.end){let ok=!r.g&&!r.err&&!r.h&&!r.reveal;txt(p,ok?'第一次就自己答對了。':r.reveal?'這題看過解法，先不算學會。':'這次有用線索或猜答，再換一題確認。',ok?'good':'note');txt(p,q.text);if(q.table)table(p,q.table);if(!r.transfer)draw(p,i,n,q);txt(p,`答案 ${q.ans}　｜　${q.why}`,'formula');txt(p,u.rule,'note');let j=next();if(ok)small(p,`已排 ${date(x.due)} 再練（台灣日期）。同一天重做不會拉長間隔。`);else if(j!==i)small(p,'先換個觀念練，前面這題會再出現。');if(s.learned.length>=s.goal)go(p,'今天先到這裡',home);btn(p,(j===i?'換題再試':'下一題 · '+bank[j].name),()=>start(j),s.learned.length>=s.goal?'':'main');if(s.learned.length<s.goal)btn(p,'回今天',home,'ghost');if(!ok&&j!==i)btn(p,'直接重練這個觀念',()=>start(i));if(i===6||i===7)lab(p,i);else lab(fold(p,'再看一組會變的例子',''),i);bridge(p,i);return}
+if(x.flag&& !['未答','待確認'].includes(x.flag)&&!r.err&&!r.h)demo(p,i,n);
+txt(p,q.text,'question');if(q.table)table(p,q.table);
+let opts=div(p,'answers'),order=[0,1,2].map(k=>(k+(n*2+i+1)%3)%3),out=div(p);out.setAttribute('role','status');function end(reveal){r.end=true;r.reveal=reveal;s.num++;record(i,reveal?'看解答':r.err?'錯':r.h?'提示':r.g?'猜':'獨立','練習');practice()}
+function feedback(){out.replaceChildren();out.className=r.err||r.h?'stack':'';if(r.err)txt(out,`再試一次。${q.wrong[r.p]}`,'warn');if(r.h)txt(out,'線索 1　'+u.rule,'note');if(r.h===2)txt(out,'線索 2　'+q.hint,'note')}
+order.forEach((k,j)=>option(opts,j,q.opts[k],r.p===k,()=>{r.p=k;if(k===0)return end(false);r.err++;save();feedback();[...opts.children].forEach((e,a)=>e.setAttribute('aria-pressed',a===j))}));feedback();check(p,'還不確定，這題用猜的',r.g,v=>{r.g=v;save()});small(p,'猜答請先勾選。點答案立即檢查。');let b=row(p),hint=btn(b,r.h===2?'看解法':`提示 ${r.h+1} / 2`,()=>{if(r.h===2)return end(true);r.h++;save();feedback();hint.textContent=r.h===2?'看解法':'提示 2 / 2'});btn(b,'先跳過',()=>{s.num++;record(i,r.err?'錯':r.h?'提示':'未答','練習');s.run=null;home()});btn(b,'稍後繼續',home,'ghost')}
+function bridge(p,i){let q=years.flatMap(y=>papers[y].map((j,k)=>j===i?[y,k]:null).filter(Boolean));if(!q.length)return;let d=fold(p,'挑戰相關歷屆題','');small(d,'這是入門觀念，完整試題還可能用到其他步驟。請另外開官方題本。');q.forEach(([y,k])=>btn(d,`${y} 第 ${k+1} 題`,()=>paper(y,k)))}
+const groups=[['數與式','N-10','A-10'],['函數','F-10'],['坐標、直線與三角','G-10'],['統計、計數與機率','D-10'],['平面向量與比例','G-11B-1','G-11B-2','G-11B-3'],['空間與圓錐','G-11B-4','S-11B'],['矩陣與表格','A-11B'],['弧度、週期與成長','N-11B','F-11B'],['機率與推論','D-11B']];
+function courses(){clear(1);let p=card();heading(p,'學習地圖 · 10 年級必修 ＋ 11 年級數 B','選一個觀念練');txt(p,`共有 ${bank.length} 個基礎練習，對照考試說明 35 個學習內容代碼。每個代碼選練代表觀念，不是所有細項與變化題。融入項目只作輔助。`);let r=row(p);go(r,'練 5 種作答方式',formats);btn(r,'系統幫我選',()=>start(next()));let grid=div(M,'grid');groups.forEach(([title,...prefix],j)=>{let keys=order.filter(i=>prefix.some(k=>bank[i].code.startsWith(k)));let d=fold(grid,(j<4?'10　':'11B　')+title+' · '+keys.length);let list=div(d,'list');for(let i of keys){let b=btn(list,'',()=>start(i)),l=div(b);div(l,'',bank[i].name);small(l,bank[i].code);el(b,'span',status(i),'pill')}});sources()}
+function sources(){let d=fold(M,'大考中心來源與範圍'),r=row(d);link(r,'116 簡章',refs[0]);link(r,'數學考試說明 pp.16–19',refs[1]);txt(d,'116 數 B：2027/1/24 09:20–11:00，共 100 分鐘。自編課內題不按正式考試配分。歷屆區按各年題本而非預設今年配分；例如 115 第 1–7 題單選、8–12 多選、13–17 選填、18–20 混合題組。');small(d,'標示「融入」（＃）的內容用來協助讀題與運算。★、＃等範圍註記以考試說明為準。個別進度只代表練過的題，不能推算均標。')}
+function stats(){clear(3);let p=card();h(p,'我練到哪裡？');metrics(p,[[order.filter(i=>s.skills[i].seen).length+'/'+bank.length,'接觸觀念'],[order.filter(i=>s.skills[i].level>=2).length,'跨日答對'],[s.learned.length,'今天練習']]);small(p,'第一次自己答對，隔日再測。跨日再答對，間隔依序拉長到 3、6、9 天。猜對或看提示就換題。未答不算錯。');let need=order.filter(i=>s.skills[i].flag||status(i)==='今天複習');if(need.length){let d=fold(p,`待補、待確認與今天複習 · ${need.length}`,'');for(let i of need)btn(div(d,'list'),bank[i].name+' · '+(s.skills[i].flag||'到期'),()=>start(i))}
+let d=fold(p,'接下來的複習',''),later=order.filter(i=>!s.skills[i].flag&&s.skills[i].due>today()).sort((a,b)=>s.skills[a].due-s.skills[b].due);if(!later.length)small(d,'第一次獨立答對後就會排入。');later.forEach(i=>txt(d,date(s.skills[i].due)+'　'+bank[i].name));if(s.history.length){d=fold(p,'最近紀錄 · 最多 200 筆','');s.history.forEach(x=>txt(d,`${date(x.d)}　${bank[x.i].name}　${x.r}`,'line small'))}if(s.initial)btn(p,'看起點短測結果',results);else if(!s.diag)btn(p,'接續舊短測',legacy);
+p=card();h(p,'換手機或換瀏覽器');txt(p,'只在目前瀏覽器保存，不會同步到別台裝置。無痕、清除網站資料或切換檔案可能遺失進度。備份含匿名作答，請自行保管。');go(p,'下載進度備份',()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.href=url;a.download='mathB-'+s.day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)});el(p,'b','匯入自己的備份');let file=el(p,'input'),msg=div(p);file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','匯入進度備份');file.onchange=async()=>{let f=file.files[0];if(!f)return;try{if(f.size>150000)throw Error();let v=JSON.parse(await f.text());if(!valid(v))throw Error();ask('用備份接續？','會取代這個瀏覽器裡的進度。建議先下載目前的備份。',()=>{s=v;home()})}catch{msg.textContent='這份檔案格式不符，原本進度沒有改變。'}file.value=''};
+btn(p,'重新開始',()=>ask('重設本機進度？','會清空所有課程、短測與歷屆作答。請先備份，這一步無法復原。',()=>{s=clean();home()}),'ghost');intro(M);sources()}
+function formats(){clear(1);let p=card();heading(p,'自編示範 · 不計正式分數','五種作答方式');txt(p,'先在紙上寫，逐項核對。想完整計時就到「歷屆」。');let n=4+s.round%6;h(p,'01　單選｜只選一個');txt(p,`單價 ${n} 元，買三個另付 5 元運費。共幾元？`);let r=row(p),o=div(p);[n+5,n*3,n*3+5,3*(n+5),n+3].forEach(v=>btn(r,v,()=>o.textContent=v===3*n+5?'對。運費只加一次。':'先算三個，再把整筆運費加一次。'));
+p=card();h(p,'02　多選｜逐項判斷');txt(p,`已知 a = −${n}。選出所有正確的敘述。`);let mask=[],m=div(p,'stack');[`a < 0`,`a² = ${n*n}`,`−a = −${n}`,`|a| = ${n}`,`a³ > 0`].forEach((t,i)=>check(m,`${i+1}　${t}`,false,v=>mask[i]=v));let out=div(p);btn(p,'檢查多選',()=>{let bad=arr(5).filter(i=>!!mask[i]!==[0,1,3].includes(i));out.textContent=!mask.some(Boolean)?'未答不計分，請先選。':`依 5 分題計 ${Math.max(0,5-2*bad.length)} 分。${bad.length?'再看第 '+bad.map(i=>i+1).join('、')+' 項。':'全對。'} 負數平方為正；相反數和絕對值都是 ${n}，三次方仍負。`});small(p,'五個選項每錯或漏一個少 2 分，最低 0 分。');
+p=card();h(p,'03　選填｜照格子順序');txt(p,`把 ${n}/${n*2} 化為最簡分數。格 1 填分子，格 2 填分母。`);let a=el(p,'input');a.placeholder='依序輸入兩格';a.maxLength=2;a.inputMode='numeric';let ans=div(p);btn(p,'檢查選填',()=>ans.textContent=a.value==='12'?'對。兩格都正確才給分。':'分子分母同除以 '+n+'。先填 1，再填 2，輸入 12。');
+p=card();h(p,'04–05　混合題組｜選擇＋非選擇');txt(p,`共享單車收 ${n} 元起租費，另每分鐘 3 元，按整分鐘計。租 t 分鐘。`);txt(p,'第一小題：費用是哪個式子？');r=row(p);let a1=div(p);[`${n} + 3t`,`${n}t + 3`,`${n+3}t`].forEach((v,j)=>btn(r,v,()=>a1.textContent=j===0?'對，起租費是固定的。':'把時間增加 1 分鐘，費用應多 3 元。'));txt(p,`第二小題：有 ${n+19} 元，最多能租幾分鐘？請列式並說明再多 1 分鐘為什麼不行。`);let f=fold(p,'寫完再比對手寫步驟','');txt(f,`① 列 ${n} + 3t ≤ ${n+19}。② 得 3t ≤ 19，所以整數 t 最大 6。③ 6 分鐘要 ${n+18} 元，7 分鐘要 ${n+21} 元，超出預算。`);small(f,'自評：有列式、有整數結論、有檢查下一分鐘嗎？不是自動批改。');btn(f,'先補不等式',()=>start(28));btn(p,'換一組數字',()=>{s.round++;formats()});go(p,'挑戰歷屆',archive)}
+function plan(p,d){let n=new Set(order.filter(i=>s.skills[i].seen&&![30,35,36,37].includes(i)).map(i=>bank[i].code)).size;
+let days=Math.max(d-3,1),v=Math.max(0,Math.ceil((31-n)/days)),t=div(p,'note stack');el(t,'b',`考前路線 · 已練 ${n} / 31 個主代碼`);if(d>3){txt(t,v?`保留最後 3 天複習，平均每天約接觸 ${v} 個新代碼。卡住就先把今天這題弄懂。`:'每個主代碼都練過至少一個觀念。試試把兩個步驟接起來。')}else txt(t,d>0?'最後幾天先顧錯題、公式和睡眠。挑會做的題確認手感。':'先挑熟悉的題，不必趕新進度。');small(t,'另有 4 個融入代碼。進度是練習廣度，不是預測得分。');if(s.learned.length>=s.goal||n>=10){let picks=[];for(let y of years)if(!s.papers[y]?.done&&!s.papers[y]?.start)papers[y].slice(0,18).forEach((i,k)=>{if(s.skills[i].level&&!s.papers[y]?.a[k].v)picks.push({y,k,i})});if(picks.length){let {y,k,i}=picks[0];btn(t,`多 5 分鐘？試 ${y} 第 ${k+1} 題`,()=>paper(y,k));small(t,`用到的先備：${bank[i].name}。原題可能還要其他觀念，需上網開題本。`)}}}
+
+const keys={111:'1 3 2 2 5 3 5 125 1 124 23 35 99 17 1415 3145 456 4',112:'1 2 4 3 5 3 4 24 345 15 14 13 73 90 22 625 108 12',113:'4 1 2 4 3 1 3 125 25 134 145 14 -1 27 3-6 43 76 4',114:'3 4 3 4 1 2 4 15 234 125 134 12 51 56 36 62 13 3',115:'4 5 2 3 3 1 2 35 24 14 25 134 14 96 13512 43 235 1'};
+for(let y in keys)keys[y]=keys[y].split(' ');
+const papers={111:[28,55,10,8,7,33,21,13,29,19,8,14,16,9,43,10,10,22,24,24],112:[15,7,24,52,4,27,34,55,26,17,13,33,16,44,56,30,5,8,21,21],113:[3,16,2,8,14,24,35,5,27,55,17,53,57,4,8,33,10,59,60,39],114:[0,7,15,10,34,27,21,29,8,58,33,44,42,2,10,39,55,17,23,24],115:[0,41,38,33,5,40,42,23,28,48,34,5,50,10,43,14,21,54,12,8]};
+const type=(y,k)=>k<7?'單選':k<12?'多選':k<17||y==112&&k===17?'選填':k===17?'單選':'非選擇',maxpt=(y,k)=>k<17?5:k===17?(y==111?5:3):k===18?([111,113].includes(+y)?4:6):y==113?8:6;
+function blank(){return {start:0,pos:0,done:false,secs:0,a:arr(20).map(()=>({v:'',g:false}))}}
+function validPaper(x,y){return int(x.start)&&int(x.secs)&&int(x.pos,0,20)&&typeof x.done==='boolean'&&Array.isArray(x.a)&&x.a.length===20&&x.a.every((a,k)=>typeof a.g==='boolean'&&typeof a.v==='string'&&(k<18?/^[\d-]{0,5}$/.test(a.v):['','已寫'].includes(a.v)||/^\d$/.test(a.v)&&+a.v<=maxpt(y,k)))}
+function score(y,k,v){if(!v)return 0;let m=maxpt(y,k);if(k>17)return v==='已寫'?0:+v;let z=keys[y][k];if(type(y,k)!=='多選')return v===z?m:0;let errors=[...'12345'].filter(c=>v.includes(c)!==z.includes(c)).length;return Math.max(0,m-2*errors)}
+function archive(){clear(2);let a=card();heading(a,'大考中心 · 111 至 115 學年度','歷屆數 B｜五回練習');txt(a,'開題本看原題，在這裡填答。題本另開分頁，需要網路。可挑一題、分段做，或開始整回計時。');small(a,'只練一部分也能交卷，未填不當作弱點。選填要照格號填，不是輸入整條算式。非選擇題先寫在紙上，交卷後對照評分原則自評。');let f=fold(a,'想按題型選題？','');for(let [t,m] of [['單選',0],['多選',7],['選填',12],['混合',17],['非選擇',18]]){let r=row(f);el(r,'b',t);for(let y of years)btn(r,String(y),()=>paper(y,m))}
+let grid=div(M,'grid');for(let y of years){let z=s.papers[y],p=card(grid);let r=div(p,'between');h(r,`${y} 學年度`);label(r,!z?'尚未作答':z.done?'已交卷':z.start?'計時中':'練習中');small(p,`第 1–17 題 85 分 · 混合題組 15 分\n`);if(z)txt(p,`已標記 ${z.a.filter(a=>a.v).length} / 20 題`);r=row(p);link(r,'官方題本 ↗',urls[y][0]);go(r,z?.done?'看結果':z?'繼續填答':'分題練習',()=>paper(y));if(!z||!z.start&&!z.done)btn(p,'整回 100 分鐘',()=>timed(y));let d=fold(p,'核對用連結','');link(d,'官方選擇（填）答案 ↗',urls[y][1]);el(d,'br');link(d,'非選擇評分原則 ↗',urls[y][2])}sources()}
+function timed(y){ask('開始 100 分鐘？','請先打開官方題本，準備紙筆。切換分頁仍會計時，時間到只提醒，不自動交卷。整回會重新開始，清空本回未交的草稿。',()=>{s.papers[y]=blank();s.papers[y].start=Date.now();paper(y)})}
+function paper(y,k){let z=s.papers[y]??=blank();if(z.done)return report(y,k);if(k==null)k=z.pos;z.pos=k;clear(2);let p=card();p.classList.add('thin');let a=div(p,'between');h(a,`${y} 數 B`);if(z.start)timer(a,z.start,100);else label(a,'分題練習');link(p,'開官方題本 ↗　讀題後回到這頁',urls[y][0]);let n=z.a.filter(a=>a.v).length;
+if(k<20){let u=z.a[k],t=type(y,k);h(p,`第 ${k+1} 題　${k>=17?'混合／':''}${t} · ${maxpt(y,k)} 分`);if(t==='選填'){let len=keys[y][k].length;txt(p,`共 ${len} 格。依格號輸入數字或負號，不輸入分數線、根號、小數點。每格一字，連續輸入，例如 2/9 填 29。`);let b=el(p,'input','','paperinput');b.value=u.v;b.setAttribute('aria-label','選填作答');b.placeholder='□'.repeat(len);b.maxLength=len;b.autocomplete='off';b.oninput=()=>{u.v=b.value=b.value.normalize('NFKC').replace(/−/g,'-').replace(/[^\d-]/g,'').slice(0,len);save();refresh()}}
+else if(k<18){small(p,t==='多選'?'所有符合的都要勾。錯一個選項扣 2 分，最低 0 分；空白 0 分。':'只選一個選項。');let rr=row(p);for(let v of '12345'){let b=btn(rr,v,()=>{u.v=u.v.includes(v)?u.v.replace(v,''):t==='多選'?[...u.v,v].sort().join(''):v;save();[...rr.children].forEach((x,i)=>x.setAttribute('aria-pressed',u.v.includes(String(i+1))));refresh()});b.setAttribute('aria-pressed',u.v.includes(v))}}
+else{txt(p,'請在紙上寫出條件、列式、推導及結論。交卷後對照官方評分原則，不需拍照。');check(p,'我已在紙上作答',!!u.v,v=>{u.v=v?'已寫':'';save();refresh()})}
+if(k<18)check(p,'猜答／不確定',u.g,v=>{u.g=v;save()});let r=row(p);if(k)btn(r,'上一題',()=>paper(y,k-1));go(r,k===19?'檢查':'下一題',()=>paper(y,k+1));btn(r,'清除此題',()=>{u.v='';u.g=false;paper(y,k)});btn(p,'提前檢查／交卷',()=>paper(y,20),'ghost')}
+else{let partial=z.a.some((a,j)=>a.v&&type(y,j)==='選填'&&a.v.length!==keys[y][j].length);txt(p,`已答 ${n}，未答 ${20-n}。${partial?'有選填格數不足，該題將以 0 分計。':''}`,'warn');go(p,'確認交卷',()=>ask('確定交卷？','交卷後可看答案，手寫分數另行自評。未答不加入補救。',()=>finishPaper(y)));btn(p,'回去檢查',()=>paper(y,0))}
+let info=small(p,''),grid=div(p,'map');function refresh(){info.textContent='已標記 '+z.a.filter(a=>a.v).length+' / 20　·　✓ 有填';grid.replaceChildren();z.a.forEach((a,j)=>{let b=btn(grid,`${j+1}${a.v?'✓':''}`,()=>paper(y,j),j===k?'main':'');b.setAttribute('aria-label',`第 ${j+1} 題${a.v?'已填':'空白'}`)})}refresh();btn(p,'存好，回歷屆',archive)}
+function finishPaper(y){let z=s.papers[y];if(z.done)return report(y);z.done=true;z.secs=z.start?Math.max(0,Math.floor((Date.now()-z.start)/1000)):0;let rs={};z.a.slice(0,18).forEach(({v,g},k)=>{if(!v)return;let i=papers[y][k],r=score(y,k,v)===maxpt(y,k)?g?1:0:2;rs[i]=Math.max(rs[i]??0,r)});for(let i in rs)record(+i,['獨立','猜','錯'][rs[i]],`${y} 歷屆`);report(y)}
+function report(y,focus){clear(2);let z=s.papers[y],p=card(),points=z.a.map((a,k)=>score(y,k,a.v)),pending=z.a.some(a=>a.v==='已寫'),sum=points.reduce((a,b)=>a+b,0);heading(p,`${y} 年 · ${z.start?'用時 '+fmt(z.secs)+(z.secs>6000?'（超時）':''):'分題練習'}`,pending?'手寫題尚待自評':`本回練習 ${sum} / 100`);txt(p,`前 18 題 ${points.slice(0,18).reduce((a,b)=>a+b,0)} / ${y===111?90:88} 分。全卷未填 ${z.a.filter(a=>!a.v).length} 題按 0 分，但不標成弱點。手寫依自評，不是官方成績。`);let r=row(p);['試卷','選擇（填）答案','非選擇評分原則'].forEach((t,k)=>link(r,t+' ↗',urls[y][k]));small(p,'下方用選項號或格號順序表示，不是把各格合成一個數值。回練只補相關先備，不是原題詳解。手寫未滿分會列為待確認，不自動判錯。');go(p,'回今天，接著練',home);
+for(let k of [18,19]){let a=z.a[k];if(!a.v)continue;let b=div(p,'between');el(b,'b',`第 ${k+1} 題自評`);let vals={'已寫':'未核對'};for(let j=0;j<=maxpt(y,k);j++)vals[j]=j+' 分';pick(b,'第 '+(k+1)+' 題分數',vals,a.v,v=>{a.v=v;if(v!=='已寫'&&+v<maxpt(y,k)&&!s.skills[papers[y][k]].flag)record(papers[y][k],'待確認',`${y} 手寫`);report(y)})}
+let list=card();h(list,'逐題核對');z.a.forEach(({v,g},k)=>{let i=papers[y][k],line=div(list,'line'),b=div(line,'between');el(b,'b',`${k+1}　${type(y,k)}`);label(b,!v?'未答':v==='已寫'?'待自評':`${points[k]} / ${maxpt(y,k)} 分${g?' · 猜':''}`);if(k<18)txt(line,`你填 ${v||'—'}　答案 ${keys[y][k]}`);if(k===focus||v&&(points[k]!==maxpt(y,k)||g))btn(line,`補先備 · ${bank[i].name}`,()=>start(i));if(k===focus)setTimeout(()=>line.scrollIntoView({block:'center'}),10)});btn(list,'回歷屆',archive);btn(list,'重新做這回',()=>ask('重新開始？','會重設這回的答案和分數，保留之前的技能練習紀錄。',()=>{s.papers[y]=blank();paper(y)}),'ghost')}
+home();
 </script></body></html>
